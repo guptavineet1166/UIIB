@@ -1,0 +1,131 @@
+{
+  "sample_size_per_source": 1,
+  "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against pinned full commit SHA",
+  "raw_upstream_files_copied": false,
+  "sources": {
+    "thoughttrace": {
+      "repo": "SCAI-JHU/ThoughtTrace",
+      "revision": "0420f3d8499e477098aac7771fe9c066f2340fb3",
+      "config": "default",
+      "split": "train",
+      "record_id": "user1_task1_conversation1",
+      "file_path": "ThoughtTrace.jsonl",
+      "file_sha256": "6ee409aeb6e9523c551452fd9ed5b0ffbdd999fe59f9f333c296ab9b97b80dab",
+      "status": "ingested",
+      "records_ingested": 1,
+      "source_record_id": "user1_task1_conversation1",
+      "source_record_sha256_canonical_json": "742380c32d48cdcb1391202920f3eb18b29b21782d800ae84bace7cb83c89233",
+      "normalized_record_id": "thoughttrace:user1_task1_conversation1:742380c32d48",
+      "mapping_lossiness": "partial",
+      "mapping_report": [
+        {
+          "source_path": "messages[*].content",
+          "target_path": "input.conversation",
+          "action": "mapped",
+          "note": "Message sequence and speaker role retained."
+        },
+        {
+          "source_path": "messages[*].reasons",
+          "target_path": "interpretations",
+          "action": "mapped",
+          "note": "Self-reported user reasons are intent evidence, not inferred labels."
+        },
+        {
+          "source_path": "messages[*].reactions",
+          "target_path": "input.conversation[*].reactions",
+          "action": "mapped",
+          "note": "Assistant-response reactions remain in the source-native message object and are not promoted to intent labels."
+        },
+        {
+          "source_path": "all top-level fields except id/messages/survey_answers",
+          "target_path": "provenance.source_metadata",
+          "action": "mapped",
+          "note": "Task summaries, model and session metadata are retained."
+        },
+        {
+          "source_path": "survey_answers",
+          "target_path": "source file only",
+          "action": "preserved_only",
+          "note": "Demographic/occupation fields are excluded from normalized output by default; original source file remains unchanged."
+        }
+      ],
+      "licence": {
+        "identifier": "CC-BY-4.0",
+        "evidence_uri": "https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace/blob/0420f3d8499e477098aac7771fe9c066f2340fb3/README.md",
+        "status": "unverified",
+        "notes": "Dataset card declares CC BY 4.0; retain attribution and assess privacy/data-protection obligations."
+      }
+    },
+    "wildchat": {
+      "repo": "allenai/WildChat-4.8M",
+      "revision": "c827c6df8fcf008219ffaffa4d1dd77491099367",
+      "config": "default",
+      "split": "train",
+      "record_id": "34f1581760df304d539e2fe4653b40d3",
+      "file_path": "data/train-00000-of-00086.parquet",
+      "file_sha256": "6df660dca78dd92b865bef09b928992ceb6c913b4f06082315876a5997ad2eaa",
+      "status": "ingested",
+      "records_ingested": 1,
+      "source_record_id": "34f1581760df304d539e2fe4653b40d3",
+      "source_record_sha256_canonical_json": "b7152cdd7e385142702222f3b7c0d0e3cb229f87c7015549653bb0ca259ad054",
+      "normalized_record_id": "wildchat:34f1581760df304d539e2fe4653b40d3:b7152cdd7e38",
+      "mapping_lossiness": "partial",
+      "mapping_report": [
+        {
+          "source_path": "conversation[*]",
+          "target_path": "input.conversation",
+          "action": "mapped",
+          "note": "Conversation order, roles and message lengths retained."
+        },
+        {
+          "source_path": "conversation_hash",
+          "target_path": "provenance.source_record_id",
+          "action": "mapped",
+          "note": "Used as source record identifier."
+        },
+        {
+          "source_path": "all top-level fields except conversation/conversation_hash/sensitive location identifiers",
+          "target_path": "provenance.source_metadata",
+          "action": "mapped",
+          "note": "Model, moderation and redaction metadata retained."
+        },
+        {
+          "source_path": "hashed_ip/state/country/header at conversation and top level",
+          "target_path": "source file only",
+          "action": "preserved_only",
+          "note": "Potentially linkable IP/location/request-header metadata excluded from normalized output; original source file remains unchanged."
+        },
+        {
+          "source_path": "gold_intent_annotation",
+          "target_path": "interpretations",
+          "action": "mapped",
+          "note": "No gold intent annotation is supplied by this source; an empty array avoids inventing labels."
+        },
+        {
+          "source_path": "conversation[*].content",
+          "target_path": "source file only",
+          "action": "preserved_only",
+          "note": "Conversation text is excluded because individual content rights are not established by ODC-By database licensing."
+        }
+      ],
+      "licence": {
+        "identifier": "ODC-By",
+        "evidence_uri": "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/623d9fd5d52ec67850ba45282fa02823baa7a6ed/LICENSE.md",
+        "status": "unverified",
+        "notes": "ODC-By covers database rights, not necessarily individual conversation contents; assess content, privacy and data-protection rights separately."
+      }
+    },
+    "intentgrasp": {
+      "repo": "yuweiyin/IntentGrasp",
+      "revision": "f8d0bdf586aeb64bf9309e6cf3ea3d0bd4b617e6",
+      "config": "all",
+      "split": "train",
+      "record_id": "atis--train--0",
+      "file_path": "all/train.parquet",
+      "file_sha256": "92614dd2b32acbdd9423974b229fbb18c4b893f41250b56fdf80e2cfa5e8a34a",
+      "status": "blocked",
+      "reason": "CC BY-NC-SA 4.0 requires explicit non-commercial-use confirmation.",
+      "records_ingested": 0
+    }
+  }
+}
