@@ -8,6 +8,7 @@ WildChat is metadata-only because ODC-By does not clear individual conversation 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from urllib.parse import urlencode
@@ -17,6 +18,7 @@ from uiib.adapters import (
     adapt_thoughttrace,
     adapt_wildchat,
     adapt_intentgrasp,
+    adapt_userintentbench,
 )
 from uiib.validate import validate_record
 
@@ -52,10 +54,54 @@ SOURCES = {
 }
 
 
-def fetch_json(url: str) -> dict:
-    request = Request(url, headers={"User-Agent": "UIIB-sample-ingest/0.1"})
-    with urlopen(request, timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))
+def fetch_bytes(url: str) -> bytes:
+    request = Request(url, headers={"User-Agent": "UIIB-sample-ingest/0.2"})
+    with urlopen(request, timeout=120) as response:
+        return response.read()
+
+
+def fetch_json(url: str):
+    return json.loads(fetch_bytes(url).decode("utf-8"))
+
+
+def fetch_userintentbench_sample() -> tuple[dict, dict, dict]:
+    repo = "UserIntentBench/UserIntentBench"
+    revision = "3089d8e3c5725e1883426e2a6fbf3304746334ad"
+    instance_id = "latent-companies-and-products-0ee2aba6--v3-shifting"
+    file_path = f"instances/{instance_id}.json"
+    base = f"https://huggingface.co/datasets/{repo}/resolve/{revision}"
+    revision_info = fetch_json(f"https://huggingface.co/api/datasets/{repo}/revision/{revision}")
+    if revision_info.get("sha") != revision:
+        raise RuntimeError("UserIntentBench immutable revision could not be confirmed")
+    manifest_bytes = fetch_bytes(f"{base}/manifest.json")
+    manifest = json.loads(manifest_bytes.decode("utf-8"))
+    entries = manifest.get("tasks")
+    if not isinstance(entries, list):
+        raise RuntimeError("UserIntentBench manifest.json has no tasks array")
+    manifest_entry = next(
+        (entry for entry in entries if entry.get("instance_id") == instance_id),
+        None,
+    )
+    if manifest_entry is None:
+        raise RuntimeError("selected UserIntentBench task is missing from manifest.json")
+    if manifest_entry.get("track") != "research_text" or manifest_entry.get("license") != "cc-by-4.0":
+        raise RuntimeError("selected UserIntentBench sample is not the expected CC BY research_text task")
+    if manifest_entry.get("images"):
+        raise RuntimeError("selected UserIntentBench research_text sample unexpectedly references images")
+    source_bytes = fetch_bytes(f"{base}/{file_path}")
+    source_record = json.loads(source_bytes.decode("utf-8"))
+    if source_record.get("instance_id") != instance_id:
+        raise RuntimeError("UserIntentBench instance ID does not match pinned manifest entry")
+    spec = {
+        "repo": repo,
+        "revision": revision,
+        "record_id": instance_id,
+        "file_path": file_path,
+        "file_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "manifest_file_path": "manifest.json",
+        "manifest_file_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+    }
+    return source_record, manifest_entry, spec
 
 
 def fetch_pinned_row(name: str) -> tuple[dict, dict]:
@@ -167,9 +213,48 @@ def main() -> None:
         json.dumps(ledger, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    source_record, manifest_entry, spec = fetch_userintentbench_sample()
+    common = {
+        "source_revision": spec["revision"],
+        "source_file_path": spec["file_path"],
+        "source_file_sha256": spec["file_sha256"],
+        "manifest_file_path": spec["manifest_file_path"],
+        "manifest_file_sha256": spec["manifest_file_sha256"],
+        "manifest_entry": manifest_entry,
+        "source_uri": "https://huggingface.co/datasets/" + spec["repo"] + "/blob/" + spec["revision"] + "/" + spec["file_path"],
+        "licence_evidence_uri": "https://huggingface.co/datasets/" + spec["repo"] + "/blob/" + spec["revision"] + "/README.md",
+        "licence_status": "verified",
+        "licence_notes": "The pinned README identifies research_text tasks as CC BY 4.0; manifest.json assigns this task CC BY 4.0. No image assets are referenced by this sample.",
+    }
+    normalized = adapt_userintentbench(source_record, **common)
+    errors = validate_record(normalized)
+    if errors:
+        raise RuntimeError(f"userintentbench: normalized record failed UIIB validation: {errors}")
+    records.append(normalized)
+    ledger["sources"]["userintentbench"] = {
+        **spec,
+        "status": "ingested",
+        "records_ingested": 1,
+        "source_record_id": normalized["provenance"]["source_record_id"],
+        "source_record_sha256_canonical_json": normalized["provenance"]["source_metadata"]["source_record_sha256_canonical_json"],
+        "normalized_record_id": normalized["record_id"],
+        "mapping_lossiness": normalized["transformation"]["lossiness"],
+        "mapping_report": normalized["transformation"]["mapping_report"],
+        "licence": normalized["provenance"]["licence"],
+        "track": manifest_entry["track"],
+    }
+
+    with (output_dir / "normalized-samples.jsonl").open("w", encoding="utf-8") as stream:
+        for record in records:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+    (output_dir / "ingestion-manifest.json").write_text(
+        json.dumps(ledger, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps({
         "normalized_records_written": len(records),
         "intentgrasp_status": ledger["sources"]["intentgrasp"]["status"],
+        "userintentbench_status": ledger["sources"]["userintentbench"]["status"],
         "output_dir": str(output_dir),
     }, indent=2))
 
