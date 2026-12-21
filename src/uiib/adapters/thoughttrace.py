@@ -24,8 +24,9 @@ def adapt_record(
         {"source_path": "messages[*].reasons", "target_path": "interpretations", "action": "mapped", "note": "Self-reported user reasons are intent evidence, not inferred labels."},
         {"source_path": "messages[*].reactions", "target_path": "input.conversation[*].reactions", "action": "mapped", "note": "Assistant-response reactions remain in the source-native message object and are not promoted to intent labels."},
         {"source_path": "all top-level fields except id/messages/survey_answers", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Task summaries, model and session metadata are retained."},
-        {"source_path": "survey_answers", "target_path": "source file only", "action": "preserved_only", "note": "Demographic/occupation fields are excluded from normalized output by default; original source file remains unchanged."},
     ]
+    if "survey_answers" in source_record:
+        report.append({"source_path": "survey_answers", "target_path": "source file only", "action": "preserved_only", "note": "Demographic/occupation fields are excluded from normalized output by default; original source file remains unchanged."})
     for index, message in enumerate(messages):
         if not isinstance(message, dict):
             conversation.append({"role": "unknown", "content": message_text(message)})
