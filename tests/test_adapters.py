@@ -77,6 +77,10 @@ def test_userintentbench_keeps_graph_native_and_uses_manifest_license():
     assert out["input"]["text"] == "Help me research a topic"
     assert out["interpretations"] == []
     assert out["provenance"]["licence"]["identifier"] == "CC BY 4.0"
+    graph_report = [item for item in out["transformation"]["mapping_report"] if item["source_path"].startswith("intent_graph/")]
+    assert graph_report and graph_report[0]["action"] == "omitted"
+    assert "intent_graph" not in out["transformation"]
+    assert out["transformation"]["lossiness"] == "partial"
     assert_valid(out)
 
 
