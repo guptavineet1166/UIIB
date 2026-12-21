@@ -2207,7 +2207,36 @@
       "revision": "e318dd0f38661649008bd041f24e0cf358bf18ee",
       "status": "unavailable",
       "error_type": "RepositoryNotFoundError",
-      "error": "401 Client Error. (Request ID: Root=1-6b28f4c5-7ac38c9f2b1d8eb55aab2427;807b3df8-fe5b-4373-994c-c7006a2301de)\n\nRepository Not Found for url: https://huggingface.co/api/datasets/JingmingChen/UserIntentBench/revision/e318dd0f38661649008bd041f24e0cf358bf18ee?blobs=true.\nPlease make sure you specified the correct `repo_id` and `repo_type`.\nIf you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.\nFor more details, see https://huggingface.co/docs/huggingface_hub/authentication\nInvalid username or password."
+      "error": "401 Client Error. (Request ID: Root=1-6b28f4ed-2393a26a6aff7e157e18d9df;ca850fc4-c506-4812-ac35-5b136632f73d)\n\nRepository Not Found for url: https://huggingface.co/api/datasets/JingmingChen/UserIntentBench/revision/e318dd0f38661649008bd041f24e0cf358bf18ee?blobs=true.\nPlease make sure you specified the correct `repo_id` and `repo_type`.\nIf you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.\nFor more details, see https://huggingface.co/docs/huggingface_hub/authentication\nInvalid username or password."
     }
+  },
+  "dataset_search": {
+    "UserIntentBench": [
+      {
+        "id": "UserIntentBench/UserIntentBench",
+        "private": false,
+        "gated": false,
+        "downloads": 145,
+        "last_modified": "2026-10-26 01:17:52+00:00"
+      }
+    ],
+    "User Intent Bench": [
+      {
+        "id": "UserIntentBench/UserIntentBench",
+        "private": false,
+        "gated": false,
+        "downloads": 145,
+        "last_modified": "2026-10-26 01:17:52+00:00"
+      }
+    ],
+    "user-intent-bench": [
+      {
+        "id": "UserIntentBench/UserIntentBench",
+        "private": false,
+        "gated": false,
+        "downloads": 145,
+        "last_modified": "2026-10-26 01:17:52+00:00"
+      }
+    ]
   }
 }
