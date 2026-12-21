@@ -83,35 +83,195 @@ def main() -> None:
                 "files": files,
             })
             if name == "userintentbench":
-                candidates = [
-                    f["path"] for f in files
-                    if re.search(r"(readme|manifest|task|instance|schema|index)", f["path"], re.I)
-                    and f["path"].lower().endswith((".json", ".jsonl", ".md", ".yaml", ".yml"))
+                file_by_path = {f["path"]: f for f in files}
+                token = os.environ.get("HF_TOKEN") or None
+                local_readme = hf_hub_download(
+                    repo_id=spec["repo"], filename="README.md",
+                    revision=info.sha, repo_type="dataset", token=token,
+                )
+                readme_lines = Path(local_readme).read_text(
+                    encoding="utf-8", errors="replace"
+                ).splitlines()
+                sections = {}
+                current = None
+                for line in readme_lines:
+                    if line.startswith("#"):
+                        current = line.strip()
+                        sections[current] = []
+                    elif current and len("\n".join(sections[current])) < 5000:
+                        sections[current].append(line)
+                item["readme_sections"] = {
+                    heading: "\n".join(lines).strip()[:5000]
+                    for heading, lines in sections.items()
+                    if re.search(r"files|schema|licen|track|using", heading, re.I)
+                }
+
+                manifest_path = "manifest.json"
+                manifest_info = {"path": manifest_path, "present": manifest_path in file_by_path}
+                manifest_entries = []
+                if manifest_path in file_by_path:
+                    local_manifest = hf_hub_download(
+                        repo_id=spec["repo"], filename=manifest_path,
+                        revision=info.sha, repo_type="dataset", token=token,
+                    )
+                    manifest_value = json.loads(
+                        Path(local_manifest).read_text(encoding="utf-8")
+                    )
+                    manifest_info["shape"] = shape(manifest_value)
+                    manifest_info["root_type"] = type(manifest_value).__name__
+                    if isinstance(manifest_value, list):
+                        manifest_entries = [x for x in manifest_value if isinstance(x, dict)]
+                    elif isinstance(manifest_value, dict):
+                        for key in ("tasks", "instances", "records", "items", "data"):
+                            value = manifest_value.get(key)
+                            if isinstance(value, list):
+                                manifest_entries = [x for x in value if isinstance(x, dict)]
+                                manifest_info["entry_collection_key"] = key
+                                break
+                        if not manifest_entries and manifest_value and all(
+                            isinstance(v, dict) for v in manifest_value.values()
+                        ):
+                            manifest_entries = list(manifest_value.values())
+                            manifest_info["entry_collection_key"] = "mapping_values"
+                    manifest_info["entry_count"] = len(manifest_entries)
+                    manifest_info["entry_keys"] = sorted({
+                        str(key) for entry in manifest_entries for key in entry.keys()
+                    })[:120]
+                    for key in ("track", "license", "licence", "license_id", "licence_id"):
+                        counts = {}
+                        for entry in manifest_entries:
+                            value = entry.get(key)
+                            if value is not None:
+                                label = str(value)
+                                counts[label] = counts.get(label, 0) + 1
+                        if counts:
+                            manifest_info[key + "_counts"] = counts
+                item["manifest_inspection"] = manifest_info
+
+                instance_files = [
+                    f for f in files
+                    if f["path"].startswith("instances/")
+                    and f["path"].lower().endswith(".json")
                     and (f["size"] is None or f["size"] <= 2_000_000)
                 ]
-                structures = []
-                for filename in candidates[:20]:
+                from collections import Counter
+                top_keys = Counter()
+                track_counts = Counter()
+                licence_counts = Counter()
+                entity_key_counts = Counter()
+                predicate_key_counts = Counter()
+                shift_key_counts = Counter()
+                image_key_counts = Counter()
+                projection_key_counts = Counter()
+                simulator_key_counts = Counter()
+                difficulty_key_counts = Counter()
+                verification_key_counts = Counter()
+                entity_counts = []
+                predicate_counts = []
+                shift_counts = []
+                image_counts = []
+                examples = {}
+                schema_signatures = Counter()
+                inspected = 0
+                errors = []
+                for file_meta in instance_files:
+                    filename = file_meta["path"]
                     try:
                         local = hf_hub_download(
                             repo_id=spec["repo"], filename=filename,
-                            revision=info.sha, repo_type="dataset",
-                            token=os.environ.get("HF_TOKEN") or None,
+                            revision=info.sha, repo_type="dataset", token=token,
                         )
-                        path = Path(local)
-                        if path.suffix.lower() == ".json":
-                            value = json.loads(path.read_text(encoding="utf-8"))
-                            structures.append({"file": filename, "shape": shape(value)})
-                        elif path.suffix.lower() == ".jsonl":
-                            with path.open(encoding="utf-8") as stream:
-                                first = next((line for line in stream if line.strip()), "{}")
-                            structures.append({"file": filename, "shape": shape(json.loads(first))})
-                        else:
-                            text = path.read_text(encoding="utf-8", errors="replace")
-                            structures.append({
-                                "file": filename,
-                                "headings": [line.strip() for line in text.splitlines() if line.lstrip().startswith("#")][:80],
-                            })
+                        record = json.loads(Path(local).read_text(encoding="utf-8"))
+                        inspected += 1
+                        top_keys.update(record.keys())
+                        schema_signatures[",".join(sorted(record.keys()))] += 1
+                        provenance = record.get("provenance") or {}
+                        track = provenance.get("track") or record.get("track")
+                        if track is not None:
+                            track_counts[str(track)] += 1
+                        licence = provenance.get("license") or provenance.get("licence")
+                        if licence is not None:
+                            licence_counts[str(licence)] += 1
+                        graph = record.get("oracle_graph") or record.get("intent_graph") or {}
+                        entities = graph.get("entities") or []
+                        predicates = graph.get("predicates") or graph.get("edges") or []
+                        entity_counts.append(len(entities) if isinstance(entities, list) else 0)
+                        predicate_counts.append(len(predicates) if isinstance(predicates, list) else 0)
+                        for entry in entities if isinstance(entities, list) else []:
+                            if isinstance(entry, dict):
+                                entity_key_counts.update(entry.keys())
+                        for entry in predicates if isinstance(predicates, list) else []:
+                            if isinstance(entry, dict):
+                                predicate_key_counts.update(entry.keys())
+                        projection = record.get("projection") or {}
+                        if isinstance(projection, dict):
+                            projection_key_counts.update(projection.keys())
+                        shifts = record.get("shifts") or record.get("shift_schedule") or []
+                        shift_counts.append(len(shifts) if isinstance(shifts, list) else 0)
+                        for entry in shifts if isinstance(shifts, list) else []:
+                            if isinstance(entry, dict):
+                                shift_key_counts.update(entry.keys())
+                        images = record.get("initial_images") or record.get("images") or []
+                        image_counts.append(len(images) if isinstance(images, list) else 0)
+                        for entry in images if isinstance(images, list) else []:
+                            if isinstance(entry, dict):
+                                image_key_counts.update(entry.keys())
+                        for field, counter in (
+                            ("simulator", simulator_key_counts),
+                            ("difficulty", difficulty_key_counts),
+                            ("verification", verification_key_counts),
+                        ):
+                            value = record.get(field) or {}
+                            if isinstance(value, dict):
+                                counter.update(value.keys())
+                        profile = {
+                            "file": filename,
+                            "instance_id": record.get("instance_id"),
+                            "top_level_keys": sorted(record.keys()),
+                            "oracle_graph_keys": sorted(graph.keys()) if isinstance(graph, dict) else [],
+                            "entity_keys": sorted(entities[0].keys()) if entities and isinstance(entities[0], dict) else [],
+                            "predicate_keys": sorted(predicates[0].keys()) if predicates and isinstance(predicates[0], dict) else [],
+                            "projection_keys": sorted(projection.keys()) if isinstance(projection, dict) else [],
+                            "shift_keys": sorted(shifts[0].keys()) if shifts and isinstance(shifts[0], dict) else [],
+                            "image_keys": sorted(images[0].keys()) if images and isinstance(images[0], dict) else [],
+                            "shift_count": len(shifts) if isinstance(shifts, list) else 0,
+                            "image_count": len(images) if isinstance(images, list) else 0,
+                            "entity_count": len(entities) if isinstance(entities, list) else 0,
+                            "predicate_count": len(predicates) if isinstance(predicates, list) else 0,
+                        }
+                        if "base" not in examples:
+                            examples["base"] = profile
+                        if profile["shift_count"] > 0 and "shifting" not in examples:
+                            examples["shifting"] = profile
+                        if profile["image_count"] > 0 and "multimodal" not in examples:
+                            examples["multimodal"] = profile
                     except Exception as exc:
+                        errors.append({"file": filename, "error": type(exc).__name__ + ": " + str(exc)[:300]})
+                item["task_inspection"] = {
+                    "instance_file_count": len(instance_files),
+                    "instance_files_inspected": inspected,
+                    "instance_files_pending": len(instance_files) - inspected,
+                    "errors": errors[:30],
+                    "top_level_field_counts": dict(top_keys),
+                    "root_schema_signatures": dict(schema_signatures),
+                    "track_counts": dict(track_counts),
+                    "licence_counts": dict(licence_counts),
+                    "oracle_entity_count_min_max": [min(entity_counts), max(entity_counts)] if entity_counts else [],
+                    "oracle_predicate_count_min_max": [min(predicate_counts), max(predicate_counts)] if predicate_counts else [],
+                    "shift_count_min_max": [min(shift_counts), max(shift_counts)] if shift_counts else [],
+                    "image_count_min_max": [min(image_counts), max(image_counts)] if image_counts else [],
+                    "entity_field_counts": dict(entity_key_counts),
+                    "predicate_field_counts": dict(predicate_key_counts),
+                    "projection_field_counts": dict(projection_key_counts),
+                    "shift_field_counts": dict(shift_key_counts),
+                    "image_field_counts": dict(image_key_counts),
+                    "simulator_field_counts": dict(simulator_key_counts),
+                    "difficulty_field_counts": dict(difficulty_key_counts),
+                    "verification_field_counts": dict(verification_key_counts),
+                    "representative_profiles": examples,
+                }
+                item["candidate_file_count"] = len(instance_files) + (1 if manifest_info["present"] else 0) + 1
+        except Exception as exc:
                         structures.append({"file": filename, "inspection_error": type(exc).__name__ + ": " + str(exc)})
                 item["structural_inspection"] = structures
                 item["candidate_file_count"] = len(candidates)
