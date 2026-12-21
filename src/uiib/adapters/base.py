@@ -64,6 +64,7 @@ def make_record(
     include_source_record: bool = False,
     privacy_reviewed: bool = False,
     non_commercial_use_confirmed: bool = False,
+    content_rights_reviewed: bool = False,
 ) -> dict[str, Any]:
     """Build the UIIB envelope while retaining a hash and optional exact parsed source object."""
     if not source_revision:
@@ -74,6 +75,8 @@ def make_record(
         raise ValueError("raw source export requires licence_status='verified'")
     if licence_identifier and "NC" in licence_identifier.upper() and not non_commercial_use_confirmed:
         raise ValueError("this source licence is non-commercial; set non_commercial_use_confirmed=True only after confirming intended use")
+    if source_name == "WildChat" and not content_rights_reviewed:
+        raise ValueError("WildChat ODC-By covers database rights, not necessarily individual contents; confirm content-rights review before exporting records")
     if include_source_record and not privacy_reviewed:
         raise ValueError("raw source export requires an explicit privacy_reviewed=True decision")
     source_record = json_safe(source_record)
@@ -106,6 +109,8 @@ def make_record(
                 **(deepcopy(source_metadata) if source_metadata else {}),
                 "source_record_sha256_canonical_json": source_hash,
                 "source_record_included": bool(include_source_record),
+                "content_rights_reviewed": bool(content_rights_reviewed),
+                "non_commercial_use_confirmed": bool(non_commercial_use_confirmed),
             },
         },
         "transformation": {
