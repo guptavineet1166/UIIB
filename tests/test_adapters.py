@@ -29,7 +29,7 @@ def test_thoughttrace_preserves_reasons_and_reactions_without_mutation():
     assert source == original
     assert out["interpretations"][0]["intent_text"] == "I want options"
     assert out["transformation"]["source_record"] == source
-    assert out["transformation"]["lossiness"] == "partial"
+    assert out["transformation"]["lossiness"] == "none_known"
     assert_valid(out)
 
 
