@@ -18,11 +18,12 @@ def adapt_record(
     privacy_reviewed: bool = False,
     non_commercial_use_confirmed: bool = False,
 ) -> dict[str, Any]:
-    """Map only the visible initial prompt; keep intent graphs and shift schedules source-native.
+    """Provisional prompt-only adapter; graph-aware mapping is blocked pending canonical JSON access.
 
-    The manifest is authoritative for per-task track/licence metadata. This adapter intentionally
-    does not flatten graph nodes, predicates, projections, image assets, or scheduled shifts into
-    the generic interpretation array.
+    The manifest is authoritative for per-task track/licence metadata. Graph keys currently
+    detected from the dataset card are not assumed to be canonical field names. If graph fields
+    are present, the report marks them omitted unless the complete raw source object is explicitly
+    retained after the licence/privacy gates. Do not treat this adapter as graph-complete.
     """
     manifest_entry = manifest_entry or {}
     prompt = None
