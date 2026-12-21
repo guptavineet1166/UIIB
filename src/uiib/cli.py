@@ -35,12 +35,32 @@ def main() -> None:
     adapt_parser.add_argument("--licence-evidence-uri")
     adapt_parser.add_argument("--licence-status", choices=["verified", "unverified", "restricted", "unknown"], default="unknown")
     adapt_parser.add_argument("--include-source-record", action="store_true", help="include parsed raw records; use only after rights and privacy review")
+    adapt_parser.add_argument("--manifest", help="UserIntentBench per-task manifest JSON; required for that source")
 
     args = parser.parse_args()
     if args.command == "validate":
         errors = validate_jsonl(args.path)
         print(json.dumps({"valid": not errors, "error_count": len(errors), "errors": errors}, indent=2))
         sys.exit(1 if errors else 0)
+
+    manifest_index = {}
+    if args.source == "userintentbench":
+        if not args.manifest:
+            raise SystemExit("--manifest is required for UserIntentBench; per-task licence must not be guessed")
+        manifest_value = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+        if isinstance(manifest_value, list):
+            manifest_rows = manifest_value
+        elif isinstance(manifest_value, dict):
+            manifest_rows = manifest_value.get("tasks") or manifest_value.get("items") or manifest_value.get("records")
+            if manifest_rows is None:
+                manifest_rows = [({"instance_id": key, **value} if isinstance(value, dict) else {}) for key, value in manifest_value.items()]
+        else:
+            raise SystemExit("manifest must be a JSON object or array")
+        for entry in manifest_rows:
+            if isinstance(entry, dict):
+                entry_id = entry.get("instance_id") or entry.get("id") or entry.get("task_id")
+                if entry_id is not None:
+                    manifest_index[str(entry_id)] = entry
 
     adapter = ADAPTERS[args.source]
     output = Path(args.output)
@@ -56,11 +76,11 @@ def main() -> None:
                 "include_source_record": args.include_source_record,
             }
             if args.source == "userintentbench":
-                raise SystemExit(
-                    "UserIntentBench CLI ingestion requires per-task manifest joins. "
-                    "Use adapt_userintentbench(record, manifest_entry=...) in Python; "
-                    "the CLI will not guess per-task licences."
-                )
+                task_id = source_record.get("instance_id") or source_record.get("id")
+                manifest_entry = manifest_index.get(str(task_id))
+                if manifest_entry is None:
+                    raise SystemExit(f"no manifest entry for UserIntentBench task {task_id!r}")
+                kwargs["manifest_entry"] = manifest_entry
             record = adapter(source_record, **kwargs)
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
             count += 1
