@@ -20,9 +20,10 @@ def adapt_record(
         role = "unknown"
         if isinstance(message, dict):
             role = message.get("role") or message.get("type") or "unknown"
+            content = message_text(message)
             preserved_message = dict(message)
             preserved_message.setdefault("role", role)
-            preserved_message.setdefault("content", message_text(message))
+            preserved_message.setdefault("content", content)
             conversation.append(preserved_message)
         else:
             content = message_text(message)
@@ -39,7 +40,7 @@ def adapt_record(
         {"source_path": "conversation[*]", "target_path": "input.conversation", "action": "mapped", "note": "Conversation turn order and role/content retained."},
         {"source_path": "conversation_hash", "target_path": "provenance.source_record_id", "action": "mapped", "note": "Used as source record identifier."},
         {"source_path": "all top-level fields except conversation/conversation_hash", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Model, moderation, redaction, location and request-header metadata retained; sensitive fields require privacy review."},
-        {"source_path": "intent_label", "target_path": "interpretations", "action": "omitted", "note": "No gold intent annotation is part of the inspected WildChat record schema; empty interpretations are intentional. Original source file remains unchanged."},
+        {"source_path": "gold_intent_annotation", "target_path": "interpretations", "action": "mapped", "note": "No gold intent annotation is supplied by this source; an empty array avoids inventing labels."},
     ]
     metadata = {key: value for key, value in source_record.items() if key not in {"conversation", "conversation_hash"}}
     record = make_record(
@@ -47,7 +48,7 @@ def adapt_record(
         source_record_id=source_record.get("conversation_hash"),
         source_uri=source_uri, source_revision=source_revision,
         licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
-        licence_status=licence_status, input_text="\n".join(user_texts),
+        licence_status=licence_status, privacy_reviewed=privacy_reviewed, input_text="\n".join(user_texts),
         conversation=conversation, source_metadata=metadata, interpretations=[],
         mapping_report=report, include_source_record=include_source_record,
     )
