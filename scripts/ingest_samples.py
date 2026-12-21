@@ -80,6 +80,13 @@ def fetch_pinned_row(name: str) -> tuple[dict, dict]:
     if len(rows) != 1:
         raise RuntimeError(f"{name}: expected exactly one row, received {len(rows)}")
     row = rows[0]["row"]
+    commits_after = fetch_json(commits_url)
+    revision_after = commits_after[0]["id"] if commits_after else None
+    if revision_after != spec["revision"]:
+        raise RuntimeError(
+            name + ": repository main moved during sample retrieval; expected "
+            + spec["revision"] + ", got " + str(revision_after)
+        )
     if str(row.get("id") or row.get("conversation_hash")) != spec["record_id"]:
         raise RuntimeError(f"{name}: sample record ID does not match the pinned sample manifest")
     return row, spec
@@ -100,7 +107,8 @@ def main() -> None:
     records = []
     ledger = {
         "sample_size_per_source": 1,
-        "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against pinned full commit SHA",
+        "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against the pinned full commit SHA immediately before and after each row fetch",
+        "source_file_checksum_method": "Upstream Hugging Face LFS SHA-256 metadata; full source shards were not downloaded or re-hashed locally.",
         "raw_upstream_files_copied": False,
         "sources": {},
     }
