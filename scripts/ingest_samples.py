@@ -206,13 +206,6 @@ def main() -> None:
             "licence": normalized["provenance"]["licence"],
         }
 
-    with (output_dir / "normalized-samples.jsonl").open("w", encoding="utf-8") as stream:
-        for record in records:
-            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
-    (output_dir / "ingestion-manifest.json").write_text(
-        json.dumps(ledger, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
     source_record, manifest_entry, spec = fetch_userintentbench_sample()
     common = {
         "source_revision": spec["revision"],
