@@ -153,8 +153,8 @@ def main() -> None:
     records = []
     ledger = {
         "sample_size_per_source": 1,
-        "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against the pinned full commit SHA immediately before and after each row fetch",
-        "source_file_checksum_method": "Upstream Hugging Face LFS SHA-256 metadata; full source shards were not downloaded or re-hashed locally.",
+        "retrieval": "ThoughtTrace/WildChat: Dataset Viewer rows API with pinned main revision checked before and after retrieval; UserIntentBench: Hub resolve URLs at an immutable commit for manifest and canonical instance JSON.",
+        "source_file_checksum_method": "ThoughtTrace/WildChat: upstream Hub LFS SHA-256 metadata; UserIntentBench: SHA-256 computed over fetched manifest and instance bytes. Full upstream shards and image corpora were not downloaded.",
         "raw_upstream_files_copied": False,
         "sources": {},
     }
