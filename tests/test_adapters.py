@@ -1,4 +1,7 @@
 from copy import deepcopy
+import hashlib
+
+from uiib.io import sha256_file
 
 from uiib.adapters import (
     adapt_thoughttrace, adapt_wildchat, adapt_intentgrasp, adapt_userintentbench,
@@ -103,3 +106,32 @@ def test_intentgrasp_requires_non_commercial_confirmation():
         assert "non-commercial" in str(exc)
     else:
         raise AssertionError("CC BY-NC-SA use must be explicitly confirmed")
+
+
+def test_wildchat_requires_content_rights_review():
+    try:
+        adapt_wildchat({"conversation_hash": "x", "conversation": []}, source_revision=REV)
+    except ValueError as exc:
+        assert "content-rights review" in str(exc)
+    else:
+        raise AssertionError("WildChat content-rights review must be explicit")
+
+
+def test_userintentbench_coding_track_requires_non_commercial_confirmation():
+    source = {"instance_id": "uib-nc", "initial_prompt": "Build a code example"}
+    try:
+        adapt_userintentbench(
+            source, source_revision=REV,
+            manifest_entry={"instance_id": "uib-nc", "license": "CC BY-NC-SA 4.0"},
+        )
+    except ValueError as exc:
+        assert "non-commercial" in str(exc)
+    else:
+        raise AssertionError("UserIntentBench NC track must be explicitly confirmed")
+
+
+def test_source_file_sha256_is_byte_level(tmp_path):
+    path = tmp_path / "fixture.jsonl"
+    payload = b'{"id":"a"}\\n'
+    path.write_bytes(payload)
+    assert sha256_file(path) == hashlib.sha256(payload).hexdigest()
