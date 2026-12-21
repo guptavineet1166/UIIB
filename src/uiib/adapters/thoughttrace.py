@@ -11,6 +11,7 @@ def adapt_record(
     licence_identifier: str | None = "CC-BY-4.0",
     licence_evidence_uri: str | None = "https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace",
     licence_status: str = "unverified", include_source_record: bool = False,
+    privacy_reviewed: bool = False,
 ) -> dict[str, Any]:
     messages = source_record.get("messages") or []
     conversation = []
@@ -56,7 +57,7 @@ def adapt_record(
         source_name="ThoughtTrace", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
         source_revision=source_revision, licence_identifier=licence_identifier,
-        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status,
+        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, privacy_reviewed=privacy_reviewed,
         input_text=user_text, conversation=conversation, context=context,
         interpretations=reasons, source_metadata=metadata,
         mapping_report=report, include_source_record=include_source_record,
