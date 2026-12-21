@@ -64,24 +64,103 @@ def test_intentgrasp_retains_multi_answer_options_and_indices():
     assert_valid(out)
 
 
-def test_userintentbench_keeps_graph_native_and_uses_manifest_license():
+def test_userintentbench_maps_graph_shifts_and_keeps_hidden_targets_out_of_input():
     source = {
-        "instance_id": "uib-1", "initial_prompt": "Help me research a topic",
-        "intent_graph": {"nodes": [{"id": "n1"}]}, "shift_schedule": [{"at": 2}],
+        "instance_id": "uib-1",
+        "setting": "shifting",
+        "domain": "travel",
+        "multimodal": False,
+        "initial_prompt": "Help me plan a trip.",
+        "initial_images": [],
+        "answer": "A trip matching the complete hidden intent.",
+        "oracle_graph": {
+            "root_id": "r1",
+            "domain": "travel",
+            "entities": [{"id": "e1", "name": "destination", "fuzzed": False}],
+            "predicates": [{"id": "p1", "subject": "e1", "relation": "in_country", "objects": ["e2"]}],
+            "metadata": {"rubric_version": "1"},
+        },
+        "projection": {"visible_entity_ids": ["e1"], "visible_predicate_ids": []},
+        "candidate_roots": [{"root_id": "r2", "reason": "plausible alternative"}],
+        "shifts": [{
+            "shift_id": "s1", "shift_type": "redirect", "trigger": "user correction",
+            "update_message": "Change the destination.", "active_graph": {"root_id": "r1"},
+            "delta": {"added": ["e3"]}, "projection": {"visible_entity_ids": ["e1", "e3"]},
+        }],
+        "simulator": {"reveal_policy": "on_request", "allow_corrections": True},
+        "difficulty": {"num_shifts": 1, "hidden_constraints": 2},
+        "verification": {"oracle_valid": True, "projection_valid": True},
+        "eval_schedule": None,
+        "provenance": {"generator_model": "fixture-generator", "oracle_model": "fixture-oracle"},
     }
+    manifest_entry = {
+        "instance_id": "uib-1", "track": "research_text", "license": "cc-by-4.0",
+        "setting": "shifting", "multimodal": False, "images": [],
+    }
+    original = deepcopy(source)
     out = adapt_userintentbench(
-        source, source_revision=REV,
-        manifest_entry={"instance_id": "uib-1", "track": "research_text", "license": "CC BY 4.0"},
-        licence_status="unverified",
+        source, source_revision=REV, source_file_path="instances/uib-1.json",
+        manifest_file_path="manifest.json", manifest_file_sha256="a" * 64,
+        manifest_entry=manifest_entry, licence_status="verified",
     )
-    assert out["input"]["text"] == "Help me research a topic"
-    assert out["interpretations"] == []
-    assert out["provenance"]["licence"]["identifier"] == "CC BY 4.0"
-    graph_report = [item for item in out["transformation"]["mapping_report"] if item["source_path"].startswith("intent_graph/")]
-    assert graph_report and graph_report[0]["action"] == "omitted"
-    assert "intent_graph" not in out["transformation"]
-    assert out["transformation"]["lossiness"] == "partial"
+    assert source == original
+    assert out["input"]["text"] == "Help me plan a trip."
+    assert out["input"]["images"] == []
+    assert out["ground_truth"]["intent_graph"]["nodes"] == source["oracle_graph"]["entities"]
+    assert out["ground_truth"]["intent_graph"]["edges"] == source["oracle_graph"]["predicates"]
+    assert out["ground_truth"]["projection"] == source["projection"]
+    assert out["ground_truth"]["shifts"] == source["shifts"]
+    assert out["ground_truth"]["answer"] == source["answer"]
+    assert out["evaluation"]["simulator"] == source["simulator"]
+    assert "answer" not in out["input"]
+    assert "oracle_graph" not in out["input"]
+    assert all(row["action"] == "mapped" for row in out["transformation"]["mapping_report"])
+    assert out["transformation"]["lossiness"] == "none_known"
+    assert out["provenance"]["licence"]["identifier"] == "cc-by-4.0"
     assert_valid(out)
+
+
+def test_userintentbench_coding_track_requires_non_commercial_confirmation():
+    source = {
+        "instance_id": "uib-nc", "initial_prompt": "Build a site.",
+        "oracle_graph": {"root_id": "r", "entities": [], "predicates": []},
+        "projection": {}, "initial_images": [], "shifts": [], "candidate_roots": [],
+        "simulator": {}, "difficulty": {}, "verification": {},
+    }
+    try:
+        adapt_userintentbench(
+            source, source_revision=REV,
+            manifest_entry={
+                "instance_id": "uib-nc", "track": "coding",
+                "license": "cc-by-nc-sa-4.0", "images": [],
+            },
+            licence_status="verified",
+        )
+    except ValueError as exc:
+        assert "non-commercial" in str(exc)
+    else:
+        raise AssertionError("UserIntentBench coding track requires non-commercial confirmation")
+
+
+def test_userintentbench_requires_exact_manifest_join():
+    source = {
+        "instance_id": "uib-1", "initial_prompt": "Help me.",
+        "oracle_graph": {"root_id": "r", "entities": [], "predicates": []},
+        "projection": {}, "initial_images": [], "shifts": [], "candidate_roots": [],
+        "simulator": {}, "difficulty": {}, "verification": {},
+    }
+    try:
+        adapt_userintentbench(
+            source, source_revision=REV,
+            manifest_entry={
+                "instance_id": "different-id", "track": "research_text",
+                "license": "cc-by-4.0",
+            },
+        )
+    except ValueError as exc:
+        assert "manifest mismatch" in str(exc)
+    else:
+        raise AssertionError("manifest join must be exact")
 
 
 def test_canonical_hash_stable_and_raw_record_optional():
