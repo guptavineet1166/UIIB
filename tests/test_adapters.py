@@ -201,11 +201,19 @@ def test_wildchat_requires_content_rights_review():
 
 
 def test_userintentbench_coding_track_requires_non_commercial_confirmation():
-    source = {"instance_id": "uib-nc", "initial_prompt": "Build a code example"}
+    source = {
+        "instance_id": "uib-nc", "initial_prompt": "Build a code example",
+        "oracle_graph": {"root_id": "r", "entities": [], "predicates": []},
+        "projection": {}, "initial_images": [], "shifts": [], "candidate_roots": [],
+        "simulator": {}, "difficulty": {}, "verification": {},
+    }
     try:
         adapt_userintentbench(
             source, source_revision=REV,
-            manifest_entry={"instance_id": "uib-nc", "license": "CC BY-NC-SA 4.0"},
+            manifest_entry={
+                "instance_id": "uib-nc", "track": "coding",
+                "license": "cc-by-nc-sa-4.0", "images": [],
+            },
         )
     except ValueError as exc:
         assert "non-commercial" in str(exc)
