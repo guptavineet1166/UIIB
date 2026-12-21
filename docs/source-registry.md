@@ -1,31 +1,34 @@
 # Source registry and audit status
 
-Status reflects evidence inspected during the current repository audit. "Adapter implemented" means code exists; it does not mean full corpus ingestion, upstream validation parity, or rights to redistribute source data have been established.
+Status reflects source evidence retrieved in this audit and the small-sample ingestion run. Adapter code is not equivalent to complete source integration or legal clearance.
 
-| Resource | Canonical data source | Observed format / scope | Source records inspected this audit | Upstream code inspected | Licence evidence inspected | Adapter |
-|---|---|---|---:|---|---|---|
-| ThoughtTrace | [SCAI-JHU/ThoughtTrace](https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace); [project repo](https://github.com/thoughttrace-project/ThoughtTrace) | JSONL; conversation objects with messages, reasons, reactions, survey answers, task summary/expectation | 1 notebook example plus dataset viewer preview inspected | README, filter notebook inspected; no dedicated evaluator found in inspected tree | Canonical source confirmed as SCAI-JHU/ThoughtTrace; pinned data revision and file SHA-256 recorded in source-lock.md | Implemented; live corpus test pending |
-| WildChat | [allenai/WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | Parquet; viewer reports train split with 3,199,860 rows and conversation/moderation/metadata columns | 1 viewer row inspected; binary Parquet shard not parsed in this audit | Upstream processing/evaluation code not inspected in this audit | Dataset card declares ODC-By; database licence does not itself settle rights in every contained item | Implemented; Parquet test pending |
-| IntentGrasp | [yuweiyin/IntentGrasp](https://huggingface.co/datasets/yuweiyin/IntentGrasp); [upstream repo link in card](https://github.com/YuweiYin/IntentGrasp) | Parquet and JSONL; all train/test and gem test configurations; structured context/question/options/answer arrays | Field schema and preview inspected; no raw Parquet shard parsed in this audit | HF commit diff for run_data_loader.py inspected (schema/type assertions and answer/options alignment); evaluator/judge code remains uninspected | Dataset card declares CC BY-NC-SA 4.0; non-commercial/share-alike restrictions and 49 upstream source licences require review | Implemented; live corpus test pending |
-| UserIntentBench | [Hugging Face dataset](https://huggingface.co/datasets/JingmingChen/UserIntentBench); [upstream repo named in card](https://github.com/jingmingjackchen/UserIntentBench) | 256 tasks: canonical per-instance JSON, manifest, Parquet browsing view, images; per-track and per-asset licence distinctions | README task schema and manifest/licence description inspected; no canonical instance JSON or manifest row parsed in this audit | Upstream GitHub tree unavailable through current GitHub connection; harness code not inspected | README states research tasks CC BY 4.0, coding tasks CC BY-NC-SA 4.0; image rights vary by source | Conservative prompt-only adapter implemented; graph/image mapping pending |
+| Resource | Canonical source | Sample record inspected | Sample ingestion | Source / licence status | Adapter status |
+|---|---|---|---|---|---|
+| ThoughtTrace | [SCAI-JHU/ThoughtTrace](https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace) | `user1_task1_conversation1` from `default/train`, viewer row 0 | 1 normalized record committed; conversation and self-reported reasons mapped; survey answers excluded | Dataset card declares CC BY 4.0. Full source file not downloaded; LFS SHA-256 metadata recorded. | Adapter implemented and sample-validated. Upstream filter notebook inspected; dedicated evaluator not found in inspected tree. |
+| WildChat | [allenai/WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | `34f1581760df304d539e2fe4653b40d3` from `default/train`, viewer row 0 | 1 metadata-only record committed; roles, message lengths and non-linkable metadata retained; conversation text omitted | ODC-By 1.0 covers database rights, not necessarily individual conversation contents. Full Parquet shard not downloaded; LFS SHA-256 metadata recorded. | Adapter implemented and sample-validated in metadata-only mode. Upstream processing/evaluation code still requires inspection. |
+| IntentGrasp | [yuweiyin/IntentGrasp](https://huggingface.co/datasets/yuweiyin/IntentGrasp) | `atis--train--0` from `all/train`, viewer row 0 | 0 normalized records exported; one source row inspected and recorded as blocked | CC BY-NC-SA 4.0; non-commercial-use confirmation not supplied. File checksum is upstream LFS metadata. 49 upstream corpus licences remain to audit. | Adapter implemented and fixture-tested; live source sample pending licence confirmation. |
+| UserIntentBench | [JingmingChen/UserIntentBench](https://huggingface.co/datasets/JingmingChen/UserIntentBench) | No canonical instance row retrieved; only indexed README and file-list metadata inspected | 0 records | Pinned release commit known (`e318dd0f38661649008bd041f24e0cf358bf18ee`), but connected HF account received not-found/private from dataset metadata and HTTP 401 from rows/raw-file endpoints. Per-task and per-asset licences. | Prompt-only adapter remains conservative. Graph-aware mapping is not complete; canonical task JSON and manifest are required. |
 
-See [source-lock.md](source-lock.md) for pinned revisions, the ThoughtTrace byte checksum, and source-specific licence caveats. The CLI computes a byte-level SHA-256 for each ingested source file and stores it on each normalized record.\n\n## Current adapter contract
+## Sample ingestion evidence
 
-- Source files remain read-only. Adapters accept parsed records and return new objects.
-- Each output carries source name, record identifier, source URI, caller-supplied immutable revision, licence status, canonical-JSON SHA-256 and field-level mapping report.
-- Canonical JSON hash is not a byte-level source file checksum.
-- Raw source objects are omitted by default. `include_source_record=True` is opt-in and must only be used after rights and privacy review.
-- Unknown or unverified licences are never upgraded automatically.
-- UserIntentBench licence must be supplied from the per-task manifest; a repository-wide badge is insufficient.
+- Workflow: [GitHub Actions run #90](https://github.com/guptavineet1166/UIIB/actions/runs/50761074130).
+- Test suite: 13 passed; Python compilation, CLI and adapter import checks passed.
+- Sample ingestion wrote 2 normalized records; UIIB JSONL validation passed; outputs and ingestion manifest were committed to `data/samples/`.
+- Exact pinned revisions, file paths, upstream LFS checksums, sample record IDs, canonical record hashes and mapping reports are in [source-lock.md](source-lock.md) and `data/samples/ingestion-manifest.json`.
+- No full upstream source file was copied. The source-file SHA-256 values are Hub LFS metadata, not locally recomputed hashes of downloaded files.
 
 ## Fixed-denominator status
 
-Accounting unit: four named source resources (one adapter and one source audit per resource).
+Accounting unit: the four named source resources.
 
 - Total: 4
-- Adapter code created: 4
-- Source records/previews inspected: 3 of 4 resources; canonical raw JSON/JSONL or Parquet records parsed locally: 0
-- Fully audited and live-tested integrations: 0
-- Pending: four live-source adapter tests; source revision and byte checksum pinning; full file inventory; upstream validation/task-generation/evaluator/judge audit; privacy/licence review; UserIntentBench graph and image mapping.
+- Source rows/previews inspected: 3
+- Normalized sample records committed: 2
+- Source sample blocked by licence confirmation: 1 (IntentGrasp)
+- Canonical UserIntentBench task records retrieved: 0
+- Graph-aware UserIntentBench integration completed: 0
+- Fully audited, full-corpus integrations: 0
 
-Do not interpret adapter-code completion as benchmark-data integration completion.
+Pending: IntentGrasp non-commercial-use confirmation; UserIntentBench manifest and canonical instance access; graph schema and image/shift mapping; upstream evaluator/judge audits; full source shard byte verification; privacy/licence review at the source-file and asset level.
+
+Do not interpret the two sample records as full dataset integration.
