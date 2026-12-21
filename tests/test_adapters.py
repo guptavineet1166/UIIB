@@ -55,7 +55,7 @@ def test_intentgrasp_retains_multi_answer_options_and_indices():
         "answer_intent": ["A", "C"], "answer_index": [0, 2],
         "metadata": {"intent_type": "multiple", "is_synthetic": False},
     }
-    out = adapt_intentgrasp(source, source_revision=REV)
+    out = adapt_intentgrasp(source, source_revision=REV, non_commercial_use_confirmed=True)
     assert len(out["interpretations"]) == 2
     assert out["interpretations"][1]["source_label"]["answer_index"] == 2
     assert_valid(out)
@@ -79,8 +79,8 @@ def test_userintentbench_keeps_graph_native_and_uses_manifest_license():
 
 def test_canonical_hash_stable_and_raw_record_optional():
     source = {"id": "x", "question": "q"}
-    a = adapt_intentgrasp(source, source_revision=REV)
-    b = adapt_intentgrasp(source, source_revision=REV)
+    a = adapt_intentgrasp(source, source_revision=REV, non_commercial_use_confirmed=True)
+    b = adapt_intentgrasp(source, source_revision=REV, non_commercial_use_confirmed=True)
     assert a["provenance"]["source_metadata"]["source_record_sha256_canonical_json"] == b["provenance"]["source_metadata"]["source_record_sha256_canonical_json"]
     assert "source_record" not in a["transformation"]
 
@@ -88,7 +88,7 @@ def test_canonical_hash_stable_and_raw_record_optional():
 def test_raw_source_export_requires_verified_licence_and_privacy_review():
     source = {"id": "x", "question": "q"}
     try:
-        adapt_intentgrasp(source, source_revision=REV, include_source_record=True)
+        adapt_intentgrasp(source, source_revision=REV, include_source_record=True, non_commercial_use_confirmed=True)
     except ValueError as exc:
         assert "licence_status" in str(exc)
     else:
