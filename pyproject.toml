@@ -13,6 +13,7 @@ dependencies = ["jsonschema>=4.20,<5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "ruff>=0.6"]
+parquet = ["pyarrow>=15,<25"]
 
 [project.scripts]
 uiib = "uiib.cli:main"
