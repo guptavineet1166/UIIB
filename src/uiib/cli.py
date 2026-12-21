@@ -63,6 +63,13 @@ def main() -> None:
                 if entry_id is not None:
                     manifest_index[str(entry_id)] = entry
 
+    if args.source == "intentgrasp" and not args.non_commercial_use_confirmed:
+        raise SystemExit("IntentGrasp is CC BY-NC-SA 4.0; pass --non-commercial-use-confirmed only if the intended use complies.")
+    if args.source == "wildchat" and not args.content_rights_reviewed:
+        raise SystemExit("WildChat ODC-By covers database rights, not necessarily individual contents; review and pass --content-rights-reviewed.")
+    if args.include_source_record and (args.licence_status != "verified" or not args.privacy_reviewed):
+        raise SystemExit("Raw source inclusion requires --licence-status verified and --privacy-reviewed.")
+
     adapter = ADAPTERS[args.source]
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
