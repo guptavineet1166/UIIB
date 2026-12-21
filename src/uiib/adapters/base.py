@@ -63,6 +63,7 @@ def make_record(
     mapping_report: list[dict[str, str]] | None = None,
     include_source_record: bool = False,
     privacy_reviewed: bool = False,
+    non_commercial_use_confirmed: bool = False,
 ) -> dict[str, Any]:
     """Build the UIIB envelope while retaining a hash and optional exact parsed source object."""
     if not source_revision:
@@ -71,6 +72,8 @@ def make_record(
         raise ValueError(f"invalid licence_status: {licence_status}")
     if include_source_record and licence_status != "verified":
         raise ValueError("raw source export requires licence_status='verified'")
+    if licence_identifier and "NC" in licence_identifier.upper() and not non_commercial_use_confirmed:
+        raise ValueError("this source licence is non-commercial; set non_commercial_use_confirmed=True only after confirming intended use")
     if include_source_record and not privacy_reviewed:
         raise ValueError("raw source export requires an explicit privacy_reviewed=True decision")
     source_record = json_safe(source_record)
