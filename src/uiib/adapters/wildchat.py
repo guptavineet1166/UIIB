@@ -43,7 +43,10 @@ def adapt_record(
                 conversation.append(preserved_message)
         else:
             content = message_text(message)
-            conversation.append({"role": role, "content": content})
+            conversation.append(
+                {"role": role, "content_char_count": len(content)}
+                if metadata_only else {"role": role, "content": content}
+            )
         if role.lower() in {"user", "human"} and content and not metadata_only:
             user_texts.append(content)
     if not conversation:
