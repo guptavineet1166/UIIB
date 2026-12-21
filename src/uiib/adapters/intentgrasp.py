@@ -11,6 +11,7 @@ def adapt_record(
     licence_identifier: str | None = "CC-BY-NC-SA-4.0",
     licence_evidence_uri: str | None = "https://huggingface.co/datasets/yuweiyin/IntentGrasp/blob/main/README.md",
     licence_status: str = "unverified", include_source_record: bool = False,
+    licence_notes: str | None = "Dataset card declares CC BY-NC-SA 4.0; non-commercial and share-alike conditions apply. Review 49 upstream corpus attributions/licences.",
     privacy_reviewed: bool = False,
 ) -> dict[str, Any]:
     context = source_record.get("context") or ""
@@ -47,7 +48,7 @@ def adapt_record(
         source_name="IntentGrasp", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
         source_revision=source_revision, licence_identifier=licence_identifier,
-        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, privacy_reviewed=privacy_reviewed,
+        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed,
         input_text=question, context={"context": context, "options": options},
         interpretations=interpretations, source_metadata=metadata,
         mapping_report=report, include_source_record=include_source_record,
