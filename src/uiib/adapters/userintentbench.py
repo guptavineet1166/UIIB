@@ -56,6 +56,9 @@ def adapt_record(
     )
     if per_task_license and licence_identifier is None:
         licence_identifier = str(per_task_license)
+    per_task_status = manifest_entry.get("license_status") or manifest_entry.get("licence_status") or licence_status
+    per_task_evidence_uri = manifest_entry.get("license_evidence_uri") or manifest_entry.get("licence_evidence_uri") or licence_evidence_uri
+    per_task_notes = manifest_entry.get("license_notes") or manifest_entry.get("licence_notes") or licence_notes
     track = manifest_entry.get("track") or source_record.get("track")
     metadata = {
         "track": track,
@@ -75,8 +78,8 @@ def adapt_record(
         source_name="UserIntentBench", source_record=source_record,
         source_record_id=str(task_id) if task_id is not None else None,
         source_uri=source_uri, source_revision=source_revision, source_file_path=source_file_path,
-        source_file_sha256=source_file_sha256, licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
-        licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed, input_text=prompt,
+        source_file_sha256=source_file_sha256, licence_identifier=licence_identifier, licence_evidence_uri=per_task_evidence_uri,
+        licence_status=per_task_status, licence_notes=per_task_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed, input_text=prompt,
         context={"track": track}, interpretations=[], source_metadata=metadata,
         mapping_report=report, include_source_record=include_source_record,
     )
