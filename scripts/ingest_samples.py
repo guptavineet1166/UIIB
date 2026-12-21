@@ -120,7 +120,12 @@ def main() -> None:
             "source_revision": spec["revision"],
             "source_file_path": spec["file_path"],
             "source_file_sha256": spec["file_sha256"],
+            "source_uri": "https://huggingface.co/datasets/" + spec["repo"] + "/blob/" + spec["revision"] + "/" + spec["file_path"],
         }
+        if name in ("thoughttrace", "intentgrasp"):
+            common["licence_evidence_uri"] = "https://huggingface.co/datasets/" + spec["repo"] + "/blob/" + spec["revision"] + "/README.md"
+        else:
+            common["licence_evidence_uri"] = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/623d9fd5d52ec67850ba45282fa02823baa7a6ed/LICENSE.md"
         if name == "thoughttrace":
             normalized = adapt_thoughttrace(source_record, **common)
         elif name == "wildchat":
