@@ -16,7 +16,10 @@
   "properties": {
     "uiib_schema_version": {
       "type": "string",
-      "const": "0.1.0"
+      "enum": [
+        "0.1.0",
+        "0.2.0"
+      ]
     },
     "record_id": {
       "type": "string",
@@ -52,6 +55,14 @@
             "array",
             "null"
           ]
+        },
+        "images": {
+          "type": "array",
+          "description": "References to source images; image bytes are not embedded by default.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
         }
       }
     },
@@ -280,6 +291,91 @@
           "type": "object",
           "description": "Optional parsed source record. Omitted by default; include only when source terms and privacy review permit."
         }
+      }
+    },
+    "ground_truth": {
+      "type": "object",
+      "description": "Evaluator-only target data. Never pass this object to a model being evaluated.",
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "description": "Hidden task answer, when supplied by the source."
+        },
+        "intent_graph": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "properties": {
+            "root_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "domain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "projection": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "candidate_roots": {
+          "type": "array",
+          "items": {}
+        },
+        "shifts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "difficulty": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "description": "Evaluator/simulator configuration; do not expose to the evaluated model.",
+      "additionalProperties": false,
+      "properties": {
+        "simulator": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "schedule": {}
       }
     }
   }
