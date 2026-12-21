@@ -19,8 +19,13 @@ def adapt_record(
         role = "unknown"
         if isinstance(message, dict):
             role = message.get("role") or message.get("type") or "unknown"
-        content = message_text(message)
-        conversation.append({"role": role, "content": content})
+            preserved_message = dict(message)
+            preserved_message.setdefault("role", role)
+            preserved_message.setdefault("content", message_text(message))
+            conversation.append(preserved_message)
+        else:
+            content = message_text(message)
+            conversation.append({"role": role, "content": content})
         if role.lower() in {"user", "human"} and content:
             user_texts.append(content)
     if not conversation:
@@ -32,14 +37,10 @@ def adapt_record(
     report = [
         {"source_path": "conversation[*]", "target_path": "input.conversation", "action": "mapped", "note": "Conversation turn order and role/content retained."},
         {"source_path": "conversation_hash", "target_path": "provenance.source_record_id", "action": "mapped", "note": "Used as source record identifier."},
-        {"source_path": "model/timestamp/turn/language/moderation/redaction/location/header", "target_path": "provenance.source_metadata or raw source object", "action": "preserved_only", "note": "Not promoted to intent labels; original source file remains unchanged. Raw record copying is opt-in and may expose sensitive metadata."},
+        {"source_path": "all top-level fields except conversation/conversation_hash", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Model, moderation, redaction, location and request-header metadata retained; sensitive fields require privacy review."},
         {"source_path": "intent_label", "target_path": "interpretations", "action": "omitted", "note": "No gold intent annotation is part of the inspected WildChat record schema; empty interpretations are intentional. Original source file remains unchanged."},
     ]
-    metadata_keys = (
-        "model", "timestamp", "turn", "language", "toxic", "redacted",
-        "state", "country", "hashed_ip", "header",
-    )
-    metadata = {key: source_record.get(key) for key in metadata_keys if key in source_record}
+    metadata = {key: value for key, value in source_record.items() if key not in {"conversation", "conversation_hash"}}
     record = make_record(
         source_name="WildChat", source_record=source_record,
         source_record_id=source_record.get("conversation_hash"),
