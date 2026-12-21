@@ -62,12 +62,17 @@ def make_record(
     source_metadata: dict[str, Any] | None = None,
     mapping_report: list[dict[str, str]] | None = None,
     include_source_record: bool = False,
+    privacy_reviewed: bool = False,
 ) -> dict[str, Any]:
     """Build the UIIB envelope while retaining a hash and optional exact parsed source object."""
     if not source_revision:
         raise ValueError("source_revision is required; use an immutable commit or dataset revision")
     if licence_status not in {"verified", "unverified", "restricted", "unknown"}:
         raise ValueError(f"invalid licence_status: {licence_status}")
+    if include_source_record and licence_status != "verified":
+        raise ValueError("raw source export requires licence_status='verified'")
+    if include_source_record and not privacy_reviewed:
+        raise ValueError("raw source export requires an explicit privacy_reviewed=True decision")
     source_record = json_safe(source_record)
     source_metadata = json_safe(source_metadata or {})
     context = json_safe(context) if context is not None else None
