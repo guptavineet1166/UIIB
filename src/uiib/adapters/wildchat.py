@@ -1,0 +1,52 @@
+"""Adapter for WildChat Parquet/JSON records. No gold intent is invented."""
+from __future__ import annotations
+
+from typing import Any
+from .base import make_record, message_text, finalize
+
+
+def adapt_record(
+    source_record: dict[str, Any], *, source_revision: str,
+    source_uri: str = "https://huggingface.co/datasets/allenai/WildChat-4.8M",
+    licence_identifier: str | None = "ODC-By",
+    licence_evidence_uri: str | None = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/main/LICENSE.md",
+    licence_status: str = "unverified", include_source_record: bool = False,
+) -> dict[str, Any]:
+    messages = source_record.get("conversation") or []
+    conversation = []
+    user_texts = []
+    for message in messages:
+        role = "unknown"
+        if isinstance(message, dict):
+            role = message.get("role") or message.get("type") or "unknown"
+        content = message_text(message)
+        conversation.append({"role": role, "content": content})
+        if role.lower() in {"user", "human"} and content:
+            user_texts.append(content)
+    if not conversation:
+        # Some exports expose a single turn or alternate schema; preserve text without guessing a label.
+        for key in ("text", "prompt", "user_input"):
+            if isinstance(source_record.get(key), str):
+                user_texts.append(source_record[key])
+                break
+    report = [
+        {"source_path": "conversation[*]", "target_path": "input.conversation", "action": "mapped", "note": "Conversation turn order and role/content retained."},
+        {"source_path": "conversation_hash", "target_path": "provenance.source_record_id", "action": "mapped", "note": "Used as source record identifier."},
+        {"source_path": "model/timestamp/turn/language/moderation/redaction/location/header", "target_path": "provenance.source_metadata or raw source object", "action": "preserved_only", "note": "Not promoted to intent labels; includes potentially sensitive metadata."},
+        {"source_path": "intent_label", "target_path": "interpretations", "action": "omitted", "note": "No gold intent annotation is part of the inspected WildChat record schema; empty interpretations are intentional."},
+    ]
+    metadata_keys = (
+        "model", "timestamp", "turn", "language", "toxic", "redacted",
+        "state", "country", "hashed_ip", "header",
+    )
+    metadata = {key: source_record.get(key) for key in metadata_keys if key in source_record}
+    record = make_record(
+        source_name="WildChat", source_record=source_record,
+        source_record_id=source_record.get("conversation_hash"),
+        source_uri=source_uri, source_revision=source_revision,
+        licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
+        licence_status=licence_status, input_text="\n".join(user_texts),
+        conversation=conversation, source_metadata=metadata, interpretations=[],
+        mapping_report=report, include_source_record=include_source_record,
+    )
+    return finalize(record, record["transformation"]["mapping_report"])
