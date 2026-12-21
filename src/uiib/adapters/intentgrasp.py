@@ -7,6 +7,7 @@ from .base import make_record, finalize
 
 def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
+    source_file_path: str | None = None, source_file_sha256: str | None = None,
     source_uri: str = "https://huggingface.co/datasets/yuweiyin/IntentGrasp",
     licence_identifier: str | None = "CC-BY-NC-SA-4.0",
     licence_evidence_uri: str | None = "https://huggingface.co/datasets/yuweiyin/IntentGrasp/blob/f8d0bdf/README.md",
@@ -48,7 +49,8 @@ def adapt_record(
     record = make_record(
         source_name="IntentGrasp", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
-        source_revision=source_revision, licence_identifier=licence_identifier,
+        source_revision=source_revision, source_file_path=source_file_path,
+        source_file_sha256=source_file_sha256, licence_identifier=licence_identifier,
         licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed,
         input_text=question, context={"context": context, "options": options},
         interpretations=interpretations, source_metadata=metadata,
