@@ -38,5 +38,7 @@ jobs:
           git add reports/huggingface-source-inspection.json
           if ! git diff --cached --quiet; then
             git commit -m "Record remote Hugging Face source inspection"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
