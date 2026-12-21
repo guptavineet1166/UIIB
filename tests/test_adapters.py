@@ -1,0 +1,83 @@
+from copy import deepcopy
+
+from uiib.adapters import (
+    adapt_thoughttrace, adapt_wildchat, adapt_intentgrasp, adapt_userintentbench,
+)
+from uiib.validate import validate_record
+
+
+REV = "fixture-revision-001"
+
+
+def assert_valid(record):
+    assert validate_record(record) == []
+    assert record["provenance"]["source_metadata"]["source_record_sha256_canonical_json"]
+    assert record["transformation"]["mapping_report"]
+
+
+def test_thoughttrace_preserves_reasons_and_reactions_without_mutation():
+    source = {
+        "id": "tt-1", "task_summary": "Plan a trip", "task_expectation": "Useful options",
+        "messages": [
+            {"type": "user", "content": "Help me plan a trip", "reasons": [{"content": "I want options", "label": "task_motivation"}]},
+            {"type": "assistant", "content": "Where?", "reactions": [{"content": "Good question", "label": "affirmation"}]},
+        ],
+        "survey_answers": [{"age": "30"}],
+    }
+    original = deepcopy(source)
+    out = adapt_thoughttrace(source, source_revision=REV, include_source_record=True)
+    assert source == original
+    assert out["interpretations"][0]["intent_text"] == "I want options"
+    assert out["transformation"]["source_record"] == source
+    assert_valid(out)
+
+
+def test_wildchat_does_not_invent_gold_intent():
+    source = {
+        "conversation_hash": "abc123", "conversation": [
+            {"role": "user", "content": "Find a quiet hotel"},
+            {"role": "assistant", "content": "What city?"},
+        ],
+        "language": "English", "redacted": True,
+    }
+    out = adapt_wildchat(source, source_revision=REV)
+    assert out["input"]["text"] == "Find a quiet hotel"
+    assert out["interpretations"] == []
+    assert_valid(out)
+
+
+def test_intentgrasp_retains_multi_answer_options_and_indices():
+    source = {
+        "id": "ig-1", "speaker": "user", "context": "A user asks for help",
+        "question": "What do they want?", "options": ["A", "B", "C"],
+        "answer_intent": ["A", "C"], "answer_index": [0, 2],
+        "metadata": {"intent_type": "multiple", "is_synthetic": False},
+    }
+    out = adapt_intentgrasp(source, source_revision=REV)
+    assert len(out["interpretations"]) == 2
+    assert out["interpretations"][1]["source_label"]["answer_index"] == 2
+    assert_valid(out)
+
+
+def test_userintentbench_keeps_graph_native_and_uses_manifest_license():
+    source = {
+        "instance_id": "uib-1", "initial_prompt": "Help me research a topic",
+        "intent_graph": {"nodes": [{"id": "n1"}]}, "shift_schedule": [{"at": 2}],
+    }
+    out = adapt_userintentbench(
+        source, source_revision=REV,
+        manifest_entry={"instance_id": "uib-1", "track": "research_text", "license": "CC BY 4.0"},
+        licence_status="unverified",
+    )
+    assert out["input"]["text"] == "Help me research a topic"
+    assert out["interpretations"] == []
+    assert out["provenance"]["licence"]["identifier"] == "CC BY 4.0"
+    assert_valid(out)
+
+
+def test_canonical_hash_stable_and_raw_record_optional():
+    source = {"id": "x", "question": "q"}
+    a = adapt_intentgrasp(source, source_revision=REV)
+    b = adapt_intentgrasp(source, source_revision=REV)
+    assert a["provenance"]["source_metadata"]["source_record_sha256_canonical_json"] == b["provenance"]["source_metadata"]["source_record_sha256_canonical_json"]
+    assert "source_record" not in a["transformation"]
