@@ -93,3 +93,13 @@ def test_raw_source_export_requires_verified_licence_and_privacy_review():
         assert "licence_status" in str(exc)
     else:
         raise AssertionError("raw source export must be gated")
+
+
+def test_intentgrasp_requires_non_commercial_confirmation():
+    source = {"id": "ig-nc", "question": "q", "answer_intent": ["intent"]}
+    try:
+        adapt_intentgrasp(source, source_revision=REV)
+    except ValueError as exc:
+        assert "non-commercial" in str(exc)
+    else:
+        raise AssertionError("CC BY-NC-SA use must be explicitly confirmed")
