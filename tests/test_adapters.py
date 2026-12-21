@@ -150,7 +150,7 @@ def test_wildchat_metadata_only_does_not_export_content_or_require_content_right
     out = adapt_wildchat(source, source_revision=REV, metadata_only=True)
     assert out["input"]["text"] == ""
     assert out["input"]["conversation"] == [
-        {"role": "user", "content_char_count": 13},
+        {"role": "user", "content_char_count": 14},
         {"role": "assistant", "content_char_count": 16},
     ]
     assert "private prompt" not in str(out)
