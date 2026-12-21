@@ -27,8 +27,8 @@ SOURCES = {
         "revision": "f8d0bdf586aeb64bf9309e6cf3ea3d0bd4b617e6",
     },
     "userintentbench": {
-        "repo": "JingmingChen/UserIntentBench",
-        "revision": "e318dd0f38661649008bd041f24e0cf358bf18ee",
+        "repo": "UserIntentBench/UserIntentBench",
+        "revision": None,
     },
 }
 
@@ -58,9 +58,15 @@ def main() -> None:
     for name, spec in SOURCES.items():
         item = {**spec, "status": "pending"}
         try:
-            info = api.dataset_info(
-                spec["repo"], revision=spec["revision"], files_metadata=True
-            )
+            if spec.get("revision"):
+                info = api.dataset_info(
+                    spec["repo"], revision=spec["revision"], files_metadata=True
+                )
+            else:
+                latest = api.dataset_info(spec["repo"], files_metadata=True)
+                info = api.dataset_info(
+                    spec["repo"], revision=latest.sha, files_metadata=True
+                )
             files = []
             for sibling in info.siblings:
                 lfs = getattr(sibling, "lfs", None)
@@ -88,7 +94,7 @@ def main() -> None:
                     try:
                         local = hf_hub_download(
                             repo_id=spec["repo"], filename=filename,
-                            revision=spec["revision"], repo_type="dataset",
+                            revision=info.sha, repo_type="dataset",
                             token=os.environ.get("HF_TOKEN") or None,
                         )
                         path = Path(local)
