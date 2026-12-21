@@ -26,12 +26,10 @@ def adapt_record(
             conversation.append({"role": "unknown", "content": message_text(message)})
             continue
         role = message.get("type") or message.get("role") or "unknown"
-        conversation.append({
-            "role": role,
-            "content": message_text(message.get("content", message.get("text", ""))),
-            **({"timestamp": message["timestamp"]} if message.get("timestamp") is not None else {}),
-            **({"source_message_id": message["id"]} if message.get("id") is not None else {}),
-        })
+        preserved_message = dict(message)
+        preserved_message.setdefault("role", role)
+        preserved_message.setdefault("content", message_text(message.get("content", message.get("text", ""))))
+        conversation.append(preserved_message)
         for thought in message.get("reasons") or []:
             if not isinstance(thought, dict):
                 continue
@@ -53,9 +51,7 @@ def adapt_record(
         "task_summary": source_record.get("task_summary"),
         "task_expectation": source_record.get("task_expectation"),
     }
-    metadata = {key: source_record.get(key) for key in (
-        "model_name", "model_provider", "created_at", "updated_at", "conversation_id"
-    ) if key in source_record}
+    metadata = {key: value for key, value in source_record.items() if key not in {"messages", "id"}}
     record = make_record(
         source_name="ThoughtTrace", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
