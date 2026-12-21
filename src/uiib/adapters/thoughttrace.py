@@ -22,7 +22,8 @@ def adapt_record(
         {"source_path": "messages[*].content", "target_path": "input.conversation", "action": "mapped", "note": "Message sequence and speaker role retained."},
         {"source_path": "messages[*].reasons", "target_path": "interpretations", "action": "mapped", "note": "Self-reported user reasons are intent evidence, not inferred labels."},
         {"source_path": "messages[*].reactions", "target_path": "input.conversation[*].reactions", "action": "mapped", "note": "Assistant-response reactions remain in the source-native message object and are not promoted to intent labels."},
-        {"source_path": "all top-level fields except id/messages", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Survey answers, task summaries, model and session metadata are retained; privacy review is required before sharing."},
+        {"source_path": "all top-level fields except id/messages/survey_answers", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Task summaries, model and session metadata are retained."},
+        {"source_path": "survey_answers", "target_path": "source file only", "action": "preserved_only", "note": "Demographic/occupation fields are excluded from normalized output by default; original source file remains unchanged."},
     ]
     for index, message in enumerate(messages):
         if not isinstance(message, dict):
@@ -54,7 +55,7 @@ def adapt_record(
         "task_summary": source_record.get("task_summary"),
         "task_expectation": source_record.get("task_expectation"),
     }
-    metadata = {key: value for key, value in source_record.items() if key not in {"messages", "id"}}
+    metadata = {key: value for key, value in source_record.items() if key not in {"messages", "id", "survey_answers"}}
     record = make_record(
         source_name="ThoughtTrace", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
