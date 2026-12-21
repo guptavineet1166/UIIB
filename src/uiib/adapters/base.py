@@ -10,7 +10,7 @@ from copy import deepcopy
 from typing import Any, Iterable
 
 
-ADAPTER_VERSION = "0.1.0"
+ADAPTER_VERSION = "0.2.0"
 
 
 def json_safe(value: Any) -> Any:
@@ -92,7 +92,7 @@ def make_record(
     source_hash = canonical_sha256(source_record)
     source_id = str(source_record_id) if source_record_id is not None else source_hash
     return {
-        "uiib_schema_version": "0.1.0",
+        "uiib_schema_version": "0.2.0",
         "record_id": f"{source_name.lower()}:{source_id}:{source_hash[:12]}",
         "input": {
             "text": input_text,
