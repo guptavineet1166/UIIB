@@ -1,6 +1,7 @@
 {
   "sample_size_per_source": 1,
-  "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against pinned full commit SHA",
+  "retrieval": "Hugging Face Dataset Viewer rows API; main revision verified against the pinned full commit SHA immediately before and after each row fetch",
+  "source_file_checksum_method": "Upstream Hugging Face LFS SHA-256 metadata; full source shards were not downloaded or re-hashed locally.",
   "raw_upstream_files_copied": false,
   "sources": {
     "thoughttrace": {
