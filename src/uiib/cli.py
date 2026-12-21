@@ -33,7 +33,7 @@ def main() -> None:
     adapt_parser.add_argument("--revision", required=True, help="immutable source commit/tag/dataset revision")
     adapt_parser.add_argument("--licence")
     adapt_parser.add_argument("--licence-evidence-uri")
-    adapt_parser.add_argument("--licence-status", choices=["verified", "unverified", "restricted", "unknown"], default="unknown")
+    adapt_parser.add_argument("--licence-status", choices=["verified", "unverified", "restricted", "unknown"], default=None)
     adapt_parser.add_argument("--include-source-record", action="store_true", help="include parsed raw records; use only after rights and privacy review")
     adapt_parser.add_argument("--privacy-reviewed", action="store_true", help="confirm privacy review before including raw source records")
     adapt_parser.add_argument("--manifest", help="UserIntentBench per-task manifest JSON; required for that source")
@@ -71,12 +71,15 @@ def main() -> None:
         for source_record in iter_source_records(args.input):
             kwargs = {
                 "source_revision": args.revision,
-                "licence_identifier": args.licence,
-                "licence_evidence_uri": args.licence_evidence_uri,
-                "licence_status": args.licence_status,
                 "include_source_record": args.include_source_record,
                 "privacy_reviewed": args.privacy_reviewed,
             }
+            if args.licence is not None:
+                kwargs["licence_identifier"] = args.licence
+            if args.licence_evidence_uri is not None:
+                kwargs["licence_evidence_uri"] = args.licence_evidence_uri
+            if args.licence_status is not None:
+                kwargs["licence_status"] = args.licence_status
             if args.source == "userintentbench":
                 task_id = source_record.get("instance_id") or source_record.get("id")
                 manifest_entry = manifest_index.get(str(task_id))
