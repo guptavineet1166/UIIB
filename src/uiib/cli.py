@@ -35,6 +35,7 @@ def main() -> None:
     adapt_parser.add_argument("--licence-evidence-uri")
     adapt_parser.add_argument("--licence-status", choices=["verified", "unverified", "restricted", "unknown"], default="unknown")
     adapt_parser.add_argument("--include-source-record", action="store_true", help="include parsed raw records; use only after rights and privacy review")
+    adapt_parser.add_argument("--privacy-reviewed", action="store_true", help="confirm privacy review before including raw source records")
     adapt_parser.add_argument("--manifest", help="UserIntentBench per-task manifest JSON; required for that source")
 
     args = parser.parse_args()
@@ -74,6 +75,7 @@ def main() -> None:
                 "licence_evidence_uri": args.licence_evidence_uri,
                 "licence_status": args.licence_status,
                 "include_source_record": args.include_source_record,
+                "privacy_reviewed": args.privacy_reviewed,
             }
             if args.source == "userintentbench":
                 task_id = source_record.get("instance_id") or source_record.get("id")
