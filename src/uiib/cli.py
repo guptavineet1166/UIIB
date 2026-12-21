@@ -36,6 +36,7 @@ def main() -> None:
     adapt_parser.add_argument("--licence-status", choices=["verified", "unverified", "restricted", "unknown"], default=None)
     adapt_parser.add_argument("--include-source-record", action="store_true", help="include parsed raw records; use only after rights and privacy review")
     adapt_parser.add_argument("--privacy-reviewed", action="store_true", help="confirm privacy review before including raw source records")
+    adapt_parser.add_argument("--non-commercial-use-confirmed", action="store_true", help="confirm the intended use complies with a non-commercial source licence")
     adapt_parser.add_argument("--manifest", help="UserIntentBench per-task manifest JSON; required for that source")
 
     args = parser.parse_args()
@@ -73,6 +74,7 @@ def main() -> None:
                 "source_revision": args.revision,
                 "include_source_record": args.include_source_record,
                 "privacy_reviewed": args.privacy_reviewed,
+                "non_commercial_use_confirmed": args.non_commercial_use_confirmed,
             }
             if args.licence is not None:
                 kwargs["licence_identifier"] = args.licence
