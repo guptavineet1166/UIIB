@@ -137,6 +137,24 @@ def main() -> None:
                     manifest_info["entry_keys"] = sorted({
                         str(key) for entry in manifest_entries for key in entry.keys()
                     })[:120]
+                    manifest_by_id = {
+                        str(entry.get("instance_id")): entry
+                        for entry in manifest_entries if entry.get("instance_id") is not None
+                    }
+                    sample_entries = {}
+                    for entry in manifest_entries:
+                        track_name = str(entry.get("track") or "unknown")
+                        sample_entries.setdefault(track_name, [])
+                        if len(sample_entries[track_name]) < 3:
+                            sample_entries[track_name].append({
+                                "instance_id": entry.get("instance_id"),
+                                "track": entry.get("track"),
+                                "license": entry.get("license"),
+                                "setting": entry.get("setting"),
+                                "multimodal": entry.get("multimodal"),
+                                "images": entry.get("images", []),
+                            })
+                    manifest_info["sample_entries_by_track"] = sample_entries
                     for key in ("track", "license", "licence", "license_id", "licence_id"):
                         counts = {}
                         for entry in manifest_entries:
@@ -146,6 +164,8 @@ def main() -> None:
                                 counts[label] = counts.get(label, 0) + 1
                         if counts:
                             manifest_info[key + "_counts"] = counts
+                else:
+                    manifest_by_id = {}
                 item["manifest_inspection"] = manifest_info
 
                 instance_files = [
@@ -227,6 +247,10 @@ def main() -> None:
                         profile = {
                             "file": filename,
                             "instance_id": record.get("instance_id"),
+                            "manifest_entry": {
+                                key: manifest_by_id.get(str(record.get("instance_id")), {}).get(key)
+                                for key in ("track", "license", "setting", "multimodal", "images")
+                            },
                             "top_level_keys": sorted(record.keys()),
                             "oracle_graph_keys": sorted(graph.keys()) if isinstance(graph, dict) else [],
                             "entity_keys": sorted(entities[0].keys()) if entities and isinstance(entities[0], dict) else [],
