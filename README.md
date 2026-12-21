@@ -4,9 +4,9 @@ UIIB is an open, provenance-preserving benchmark and tooling project for studyin
 
 ## Project status
 
-**Status: repository scaffold.** This repository currently defines the project direction and an initial record contract. Source-resource ingestion, dataset adapters, annotation harmonization, evaluation implementations, and empirical benchmark results are not yet implemented.
+**Status: adapter implementation in progress.** The repository contains four source adapter modules, a versioned normalized-record schema, field-level mapping-loss reports, JSON/JSONL/Parquet readers, fixture tests, and a GitHub Actions test workflow. The adapters are not yet validated against pinned full source releases; upstream evaluation/judge parity and full corpus ingestion remain pending.
 
-Do not treat planned integrations as completed integrations.
+Do not treat adapter code as proof of full dataset integration or redistribution rights.
 
 ## Objectives
 
@@ -21,8 +21,8 @@ Do not treat planned integrations as completed integrations.
 
 ```text
 schemas/       Versioned JSON Schemas for normalized records
-src/uiib/      Validation and transformation utilities
-adapters/      Source-specific ingestion adapters (planned)
+src/uiib/      Validation, source readers, and transformation utilities
+adapters/      Source-specific ingestion adapters
 data/          Manifests and instructions; no third-party data bundled
 docs/          Architecture, provenance, licensing, and evaluation notes
 tests/         Contract and regression tests
