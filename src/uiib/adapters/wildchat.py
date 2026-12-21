@@ -32,8 +32,8 @@ def adapt_record(
     report = [
         {"source_path": "conversation[*]", "target_path": "input.conversation", "action": "mapped", "note": "Conversation turn order and role/content retained."},
         {"source_path": "conversation_hash", "target_path": "provenance.source_record_id", "action": "mapped", "note": "Used as source record identifier."},
-        {"source_path": "model/timestamp/turn/language/moderation/redaction/location/header", "target_path": "provenance.source_metadata or raw source object", "action": "preserved_only", "note": "Not promoted to intent labels; includes potentially sensitive metadata."},
-        {"source_path": "intent_label", "target_path": "interpretations", "action": "omitted", "note": "No gold intent annotation is part of the inspected WildChat record schema; empty interpretations are intentional."},
+        {"source_path": "model/timestamp/turn/language/moderation/redaction/location/header", "target_path": "provenance.source_metadata or raw source object", "action": "preserved_only", "note": "Not promoted to intent labels; original source file remains unchanged. Raw record copying is opt-in and may expose sensitive metadata."},
+        {"source_path": "intent_label", "target_path": "interpretations", "action": "omitted", "note": "No gold intent annotation is part of the inspected WildChat record schema; empty interpretations are intentional. Original source file remains unchanged."},
     ]
     metadata_keys = (
         "model", "timestamp", "turn", "language", "toxic", "redacted",
