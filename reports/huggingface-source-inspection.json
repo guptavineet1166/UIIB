@@ -8702,7 +8702,643 @@
             "shift_count": 0,
             "image_count": 0,
             "entity_count": 59,
-            "predicate_count": 58
+            "predicate_count": 58,
+            "structure": [
+              {
+                "path": "$",
+                "type": "object",
+                "keys": [
+                  "answer",
+                  "candidate_roots",
+                  "difficulty",
+                  "domain",
+                  "eval_schedule",
+                  "initial_images",
+                  "initial_prompt",
+                  "instance_id",
+                  "multimodal",
+                  "oracle_graph",
+                  "projection",
+                  "provenance",
+                  "setting",
+                  "shifts",
+                  "simulator",
+                  "verification"
+                ]
+              },
+              {
+                "path": "$.instance_id",
+                "type": "str"
+              },
+              {
+                "path": "$.setting",
+                "type": "str"
+              },
+              {
+                "path": "$.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.multimodal",
+                "type": "bool"
+              },
+              {
+                "path": "$.answer",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph",
+                "type": "object",
+                "keys": [
+                  "domain",
+                  "entities",
+                  "metadata",
+                  "predicates",
+                  "root_id"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.root_id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities",
+                "type": "array",
+                "length": 59
+              },
+              {
+                "path": "$.oracle_graph.entities[0]",
+                "type": "object",
+                "keys": [
+                  "asset",
+                  "broad",
+                  "category",
+                  "description",
+                  "fuzzed",
+                  "id",
+                  "is_variable",
+                  "links",
+                  "name",
+                  "original_name",
+                  "pruned",
+                  "visual"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.entities[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].description",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].category",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].is_variable",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].links",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.oracle_graph.entities[0].links[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].fuzzed",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].original_name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].visual",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].asset",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.oracle_graph.predicates",
+                "type": "array",
+                "length": 58
+              },
+              {
+                "path": "$.oracle_graph.predicates[0]",
+                "type": "object",
+                "keys": [
+                  "broad",
+                  "content",
+                  "id",
+                  "kind",
+                  "links",
+                  "objects",
+                  "priority",
+                  "pruned",
+                  "relation",
+                  "subject"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].content",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].subject",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].objects",
+                "type": "array",
+                "length": 1
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].objects[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].kind",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].relation",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].links",
+                "type": "array",
+                "length": 2
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].links[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].priority",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata",
+                "type": "object",
+                "keys": [
+                  "branch_leaf_depths",
+                  "breadth_peers",
+                  "breadth_peers_root",
+                  "generation_model",
+                  "max_entity_depth",
+                  "min_entity_layers_target"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.metadata.max_entity_depth",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.min_entity_layers_target",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.branch_leaf_depths",
+                "type": "array",
+                "length": 29
+              },
+              {
+                "path": "$.oracle_graph.metadata.branch_leaf_depths[0]",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.generation_model",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers_root",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_prompt",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.projection",
+                "type": "object",
+                "keys": [
+                  "rationale",
+                  "visible_entity_ids",
+                  "visible_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.projection.visible_entity_ids",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.projection.visible_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.visible_predicate_ids",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.projection.visible_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.rationale",
+                "type": "str"
+              },
+              {
+                "path": "$.candidate_roots",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.candidate_roots[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.simulator",
+                "type": "object",
+                "keys": [
+                  "allow_corrections",
+                  "answer_off_graph",
+                  "max_reveals_per_question",
+                  "persona",
+                  "reveal_policy"
+                ]
+              },
+              {
+                "path": "$.simulator.reveal_policy",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.answer_off_graph",
+                "type": "bool"
+              },
+              {
+                "path": "$.simulator.max_reveals_per_question",
+                "type": "int"
+              },
+              {
+                "path": "$.simulator.persona",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.allow_corrections",
+                "type": "bool"
+              },
+              {
+                "path": "$.difficulty",
+                "type": "object",
+                "keys": [
+                  "baseline_pass_rate",
+                  "fuzzed_entities",
+                  "hidden_constraints",
+                  "hidden_entities",
+                  "max_entity_depth",
+                  "max_shift_severity",
+                  "mean_shift_severity",
+                  "num_candidate_roots",
+                  "num_implicit_shifts",
+                  "num_pivot_options",
+                  "num_shifts",
+                  "pruned_entities",
+                  "pruned_predicates",
+                  "total_constraints",
+                  "visible_constraints",
+                  "visible_entities"
+                ]
+              },
+              {
+                "path": "$.difficulty.visible_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.hidden_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.total_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.visible_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.hidden_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_candidate_roots",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_pivot_options",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_shifts",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_implicit_shifts",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.max_shift_severity",
+                "type": "float"
+              },
+              {
+                "path": "$.difficulty.mean_shift_severity",
+                "type": "float"
+              },
+              {
+                "path": "$.difficulty.baseline_pass_rate",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.difficulty.pruned_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.pruned_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.fuzzed_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.max_entity_depth",
+                "type": "int"
+              },
+              {
+                "path": "$.verification",
+                "type": "object",
+                "keys": [
+                  "answerable",
+                  "checks",
+                  "oracle_problems",
+                  "oracle_valid",
+                  "projection_problems",
+                  "projection_valid",
+                  "prompt_plausible",
+                  "shift_plausible",
+                  "uniqueness_controlled"
+                ]
+              },
+              {
+                "path": "$.verification.oracle_valid",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.oracle_problems",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.projection_valid",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.projection_problems",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.answerable",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.uniqueness_controlled",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.prompt_plausible",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.shift_plausible",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.checks",
+                "type": "object",
+                "keys": [
+                  "fuzzed_entities",
+                  "hidden_entities",
+                  "hidden_predicates",
+                  "multimodal",
+                  "num_candidate_roots",
+                  "num_visual_nodes",
+                  "prompt_leaks_answer",
+                  "prompt_leaks_obscured",
+                  "prompt_leaks_target",
+                  "pruned_predicates",
+                  "shift_problems",
+                  "target_hidden"
+                ]
+              },
+              {
+                "path": "$.verification.checks.hidden_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.hidden_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.target_hidden",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.checks.prompt_leaks_target",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.checks.prompt_leaks_obscured",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.checks.prompt_leaks_answer",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.checks.multimodal",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.checks.num_visual_nodes",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.num_candidate_roots",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.pruned_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.fuzzed_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.shift_problems",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.eval_schedule",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.provenance",
+                "type": "object",
+                "keys": [
+                  "answer",
+                  "generator_model",
+                  "num_candidate_roots",
+                  "oracle_model",
+                  "projection_status",
+                  "root_links",
+                  "task_selection",
+                  "task_status",
+                  "task_style",
+                  "variant"
+                ]
+              },
+              {
+                "path": "$.provenance.generator_model",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.oracle_model",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.projection_status",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.root_links",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.provenance.root_links[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.task_style",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.task_status",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.answer",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.num_candidate_roots",
+                "type": "int"
+              },
+              {
+                "path": "$.provenance.task_selection",
+                "type": "object",
+                "keys": [
+                  "extra_predicate_ids",
+                  "num_visible_entities",
+                  "num_visible_predicates",
+                  "outermost_depth",
+                  "spine_entity_ids",
+                  "spine_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.provenance.task_selection.spine_entity_ids",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.provenance.task_selection.spine_predicate_ids",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.provenance.task_selection.spine_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.provenance.task_selection.extra_predicate_ids",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.provenance.task_selection.outermost_depth",
+                "type": "int"
+              }
+            ]
           },
           "multimodal": {
             "file": "instances/latent-coding-1daycloud-f04572d2.json",
@@ -8786,7 +9422,646 @@
             "shift_count": 0,
             "image_count": 2,
             "entity_count": 18,
-            "predicate_count": 42
+            "predicate_count": 42,
+            "structure": [
+              {
+                "path": "$",
+                "type": "object",
+                "keys": [
+                  "answer",
+                  "candidate_roots",
+                  "difficulty",
+                  "domain",
+                  "eval_schedule",
+                  "initial_images",
+                  "initial_prompt",
+                  "instance_id",
+                  "multimodal",
+                  "oracle_graph",
+                  "projection",
+                  "provenance",
+                  "setting",
+                  "shifts",
+                  "simulator",
+                  "verification"
+                ]
+              },
+              {
+                "path": "$.instance_id",
+                "type": "str"
+              },
+              {
+                "path": "$.setting",
+                "type": "str"
+              },
+              {
+                "path": "$.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.multimodal",
+                "type": "bool"
+              },
+              {
+                "path": "$.answer",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph",
+                "type": "object",
+                "keys": [
+                  "domain",
+                  "entities",
+                  "metadata",
+                  "predicates",
+                  "root_id"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.root_id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities",
+                "type": "array",
+                "length": 18
+              },
+              {
+                "path": "$.oracle_graph.entities[0]",
+                "type": "object",
+                "keys": [
+                  "asset",
+                  "broad",
+                  "category",
+                  "description",
+                  "fuzzed",
+                  "id",
+                  "is_variable",
+                  "links",
+                  "name",
+                  "original_name",
+                  "pruned",
+                  "visual"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.entities[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].description",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].category",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].is_variable",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].links",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.oracle_graph.entities[0].fuzzed",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].original_name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].visual",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].asset",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.oracle_graph.predicates",
+                "type": "array",
+                "length": 42
+              },
+              {
+                "path": "$.oracle_graph.predicates[0]",
+                "type": "object",
+                "keys": [
+                  "broad",
+                  "content",
+                  "id",
+                  "kind",
+                  "links",
+                  "objects",
+                  "pruned",
+                  "relation",
+                  "subject"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].content",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].subject",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].objects",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].kind",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].relation",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].links",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata",
+                "type": "object",
+                "keys": [
+                  "anchor_kind",
+                  "fr_covered",
+                  "fr_pruned",
+                  "fr_reuse",
+                  "fr_total",
+                  "generation_model",
+                  "literal_covered",
+                  "literal_total",
+                  "page_prototypes",
+                  "proto_covered",
+                  "proto_total",
+                  "rubric_version",
+                  "v2w_level",
+                  "v2w_prototype_pages",
+                  "v2w_requirements_file",
+                  "v2w_task",
+                  "v2w_workflow_cases",
+                  "visual_pages",
+                  "visual_style_predicates"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_task",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_level",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_requirements_file",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_workflow_cases",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_prototype_pages",
+                "type": "array",
+                "length": 6
+              },
+              {
+                "path": "$.oracle_graph.metadata.v2w_prototype_pages[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.anchor_kind",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.fr_total",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.fr_covered",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.fr_reuse",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.fr_pruned",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.oracle_graph.metadata.proto_total",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.proto_covered",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.literal_total",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.literal_covered",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.rubric_version",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes",
+                "type": "object",
+                "keys": [
+                  "E1",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6",
+                  "E8"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E1",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E3",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E4",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E5",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E6",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.page_prototypes.E8",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.visual_pages",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.visual_style_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.generation_model",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_prompt",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images",
+                "type": "array",
+                "length": 2
+              },
+              {
+                "path": "$.initial_images[0]",
+                "type": "object",
+                "keys": [
+                  "entity_id",
+                  "image_url",
+                  "local_path",
+                  "role_hint"
+                ]
+              },
+              {
+                "path": "$.initial_images[0].entity_id",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images[0].image_url",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images[0].local_path",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images[0].role_hint",
+                "type": "str"
+              },
+              {
+                "path": "$.projection",
+                "type": "object",
+                "keys": [
+                  "rationale",
+                  "visible_entity_ids",
+                  "visible_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.projection.visible_entity_ids",
+                "type": "array",
+                "length": 5
+              },
+              {
+                "path": "$.projection.visible_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.visible_predicate_ids",
+                "type": "array",
+                "length": 8
+              },
+              {
+                "path": "$.projection.visible_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.rationale",
+                "type": "str"
+              },
+              {
+                "path": "$.candidate_roots",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.shifts",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.simulator",
+                "type": "object",
+                "keys": [
+                  "allow_corrections",
+                  "answer_off_graph",
+                  "max_reveals_per_question",
+                  "persona",
+                  "reveal_policy"
+                ]
+              },
+              {
+                "path": "$.simulator.reveal_policy",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.answer_off_graph",
+                "type": "bool"
+              },
+              {
+                "path": "$.simulator.max_reveals_per_question",
+                "type": "int"
+              },
+              {
+                "path": "$.simulator.persona",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.allow_corrections",
+                "type": "bool"
+              },
+              {
+                "path": "$.difficulty",
+                "type": "object",
+                "keys": [
+                  "baseline_pass_rate",
+                  "fuzzed_entities",
+                  "hidden_constraints",
+                  "hidden_entities",
+                  "max_entity_depth",
+                  "max_shift_severity",
+                  "mean_shift_severity",
+                  "num_candidate_roots",
+                  "num_implicit_shifts",
+                  "num_pivot_options",
+                  "num_shifts",
+                  "pruned_entities",
+                  "pruned_predicates",
+                  "total_constraints",
+                  "visible_constraints",
+                  "visible_entities"
+                ]
+              },
+              {
+                "path": "$.difficulty.visible_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.hidden_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.total_constraints",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.visible_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.hidden_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_candidate_roots",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_pivot_options",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_shifts",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.num_implicit_shifts",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.max_shift_severity",
+                "type": "float"
+              },
+              {
+                "path": "$.difficulty.mean_shift_severity",
+                "type": "float"
+              },
+              {
+                "path": "$.difficulty.baseline_pass_rate",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.difficulty.pruned_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.pruned_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.fuzzed_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.difficulty.max_entity_depth",
+                "type": "int"
+              },
+              {
+                "path": "$.verification",
+                "type": "object",
+                "keys": [
+                  "answerable",
+                  "checks",
+                  "oracle_problems",
+                  "oracle_valid",
+                  "projection_problems",
+                  "projection_valid",
+                  "prompt_plausible",
+                  "shift_plausible",
+                  "uniqueness_controlled"
+                ]
+              },
+              {
+                "path": "$.verification.oracle_valid",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.oracle_problems",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.projection_valid",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.projection_problems",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.answerable",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.uniqueness_controlled",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.prompt_plausible",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.shift_plausible",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.verification.checks",
+                "type": "object",
+                "keys": [
+                  "active_components",
+                  "fr_covered",
+                  "fr_total",
+                  "hidden_entities",
+                  "hidden_predicates",
+                  "initial_images",
+                  "leaked_pages",
+                  "multimodal",
+                  "pages",
+                  "pruned_components",
+                  "shift_problems",
+                  "track",
+                  "visual_pages",
+                  "visual_style_predicates"
+                ]
+              },
+              {
+                "path": "$.verification.checks.track",
+                "type": "str"
+              },
+              {
+                "path": "$.verification.checks.pages",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.active_components",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.pruned_components",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.hidden_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.hidden_entities",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.leaked_pages",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.verification.checks.multimodal",
+                "type": "bool"
+              },
+              {
+                "path": "$.verification.checks.visual_pages",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.visual_style_predicates",
+                "type": "int"
+              },
+              {
+                "path": "$.verification.checks.initial_images",
+                "type": "int"
+              }
+            ]
           },
           "shifting": {
             "file": "instances/latent-companies-and-products-0ee2aba6--v3-shifting.json",
@@ -8873,7 +10148,687 @@
             "shift_count": 1,
             "image_count": 0,
             "entity_count": 52,
-            "predicate_count": 48
+            "predicate_count": 48,
+            "structure": [
+              {
+                "path": "$",
+                "type": "object",
+                "keys": [
+                  "answer",
+                  "candidate_roots",
+                  "difficulty",
+                  "domain",
+                  "eval_schedule",
+                  "initial_images",
+                  "initial_prompt",
+                  "instance_id",
+                  "multimodal",
+                  "oracle_graph",
+                  "projection",
+                  "provenance",
+                  "setting",
+                  "shifts",
+                  "simulator",
+                  "verification"
+                ]
+              },
+              {
+                "path": "$.instance_id",
+                "type": "str"
+              },
+              {
+                "path": "$.setting",
+                "type": "str"
+              },
+              {
+                "path": "$.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.multimodal",
+                "type": "bool"
+              },
+              {
+                "path": "$.answer",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph",
+                "type": "object",
+                "keys": [
+                  "domain",
+                  "entities",
+                  "metadata",
+                  "predicates",
+                  "root_id"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.root_id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities",
+                "type": "array",
+                "length": 52
+              },
+              {
+                "path": "$.oracle_graph.entities[0]",
+                "type": "object",
+                "keys": [
+                  "asset",
+                  "broad",
+                  "category",
+                  "description",
+                  "fuzzed",
+                  "id",
+                  "is_variable",
+                  "links",
+                  "name",
+                  "original_name",
+                  "pruned",
+                  "visual"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.entities[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].description",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].category",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].is_variable",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].links",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.oracle_graph.entities[0].links[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].fuzzed",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].original_name",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].visual",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.entities[0].asset",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.oracle_graph.predicates",
+                "type": "array",
+                "length": 48
+              },
+              {
+                "path": "$.oracle_graph.predicates[0]",
+                "type": "object",
+                "keys": [
+                  "broad",
+                  "content",
+                  "id",
+                  "kind",
+                  "links",
+                  "objects",
+                  "priority",
+                  "pruned",
+                  "relation",
+                  "subject"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].id",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].content",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].subject",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].objects",
+                "type": "array",
+                "length": 1
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].objects[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].kind",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].relation",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].links",
+                "type": "array",
+                "length": 1
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].links[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].pruned",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].broad",
+                "type": "bool"
+              },
+              {
+                "path": "$.oracle_graph.predicates[0].priority",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata",
+                "type": "object",
+                "keys": [
+                  "branch_leaf_depths",
+                  "breadth_peers",
+                  "breadth_peers_root",
+                  "generation_model",
+                  "max_entity_depth",
+                  "min_entity_layers_target"
+                ]
+              },
+              {
+                "path": "$.oracle_graph.metadata.max_entity_depth",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.min_entity_layers_target",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.branch_leaf_depths",
+                "type": "array",
+                "length": 24
+              },
+              {
+                "path": "$.oracle_graph.metadata.branch_leaf_depths[0]",
+                "type": "int"
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.breadth_peers_root",
+                "type": "str"
+              },
+              {
+                "path": "$.oracle_graph.metadata.generation_model",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_prompt",
+                "type": "str"
+              },
+              {
+                "path": "$.initial_images",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.projection",
+                "type": "object",
+                "keys": [
+                  "rationale",
+                  "visible_entity_ids",
+                  "visible_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.projection.visible_entity_ids",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.projection.visible_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.visible_predicate_ids",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.projection.visible_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.projection.rationale",
+                "type": "str"
+              },
+              {
+                "path": "$.candidate_roots",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.candidate_roots[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts",
+                "type": "array",
+                "length": 1
+              },
+              {
+                "path": "$.shifts[0]",
+                "type": "object",
+                "keys": [
+                  "active_graph",
+                  "announced",
+                  "bridge",
+                  "candidate_roots",
+                  "delta",
+                  "edits",
+                  "projection",
+                  "rationale",
+                  "shift_id",
+                  "shift_type",
+                  "sub_task_style",
+                  "trigger",
+                  "update_message"
+                ]
+              },
+              {
+                "path": "$.shifts[0].shift_id",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].shift_type",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].trigger",
+                "type": "object",
+                "keys": [
+                  "condition",
+                  "kind",
+                  "value"
+                ]
+              },
+              {
+                "path": "$.shifts[0].trigger.kind",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].trigger.value",
+                "type": "int"
+              },
+              {
+                "path": "$.shifts[0].trigger.condition",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].announced",
+                "type": "bool"
+              },
+              {
+                "path": "$.shifts[0].update_message",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].rationale",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].edits",
+                "type": "array",
+                "length": 1
+              },
+              {
+                "path": "$.shifts[0].edits[0]",
+                "type": "object",
+                "keys": [
+                  "entity",
+                  "new_content",
+                  "new_relation",
+                  "note",
+                  "op",
+                  "predicate",
+                  "target_id"
+                ]
+              },
+              {
+                "path": "$.shifts[0].edits[0].op",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].edits[0].target_id",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].edits[0].entity",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.shifts[0].edits[0].predicate",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.shifts[0].edits[0].new_content",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.shifts[0].edits[0].new_relation",
+                "type": "NoneType"
+              },
+              {
+                "path": "$.shifts[0].edits[0].note",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].active_graph",
+                "type": "object",
+                "keys": [
+                  "domain",
+                  "entities",
+                  "metadata",
+                  "predicates",
+                  "root_id"
+                ]
+              },
+              {
+                "path": "$.shifts[0].active_graph.root_id",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].active_graph.entities",
+                "type": "array",
+                "length": 11
+              },
+              {
+                "path": "$.shifts[0].active_graph.entities[0]",
+                "type": "object",
+                "keys": [
+                  "asset",
+                  "broad",
+                  "category",
+                  "description",
+                  "fuzzed",
+                  "id",
+                  "is_variable",
+                  "links",
+                  "name",
+                  "original_name",
+                  "pruned",
+                  "visual"
+                ]
+              },
+              {
+                "path": "$.shifts[0].active_graph.predicates",
+                "type": "array",
+                "length": 10
+              },
+              {
+                "path": "$.shifts[0].active_graph.predicates[0]",
+                "type": "object",
+                "keys": [
+                  "broad",
+                  "content",
+                  "id",
+                  "kind",
+                  "links",
+                  "objects",
+                  "priority",
+                  "pruned",
+                  "relation",
+                  "subject"
+                ]
+              },
+              {
+                "path": "$.shifts[0].active_graph.domain",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata",
+                "type": "object",
+                "keys": [
+                  "branch_leaf_depths",
+                  "breadth_peers",
+                  "breadth_peers_root",
+                  "generation_model",
+                  "max_entity_depth",
+                  "min_entity_layers_target"
+                ]
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.max_entity_depth",
+                "type": "int"
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.min_entity_layers_target",
+                "type": "int"
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.branch_leaf_depths",
+                "type": "array",
+                "length": 24
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.breadth_peers",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.breadth_peers_root",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].active_graph.metadata.generation_model",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].delta",
+                "type": "object",
+                "keys": [
+                  "new_entity_ids",
+                  "new_predicate_ids",
+                  "obsolete_entity_ids",
+                  "obsolete_predicate_ids",
+                  "preserved_entity_ids",
+                  "preserved_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.shifts[0].delta.preserved_entity_ids",
+                "type": "array",
+                "length": 11
+              },
+              {
+                "path": "$.shifts[0].delta.preserved_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].delta.obsolete_entity_ids",
+                "type": "array",
+                "length": 32
+              },
+              {
+                "path": "$.shifts[0].delta.obsolete_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].delta.new_entity_ids",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.shifts[0].delta.preserved_predicate_ids",
+                "type": "array",
+                "length": 10
+              },
+              {
+                "path": "$.shifts[0].delta.preserved_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].delta.obsolete_predicate_ids",
+                "type": "array",
+                "length": 29
+              },
+              {
+                "path": "$.shifts[0].delta.obsolete_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].delta.new_predicate_ids",
+                "type": "array",
+                "length": 0
+              },
+              {
+                "path": "$.shifts[0].projection",
+                "type": "object",
+                "keys": [
+                  "rationale",
+                  "visible_entity_ids",
+                  "visible_predicate_ids"
+                ]
+              },
+              {
+                "path": "$.shifts[0].projection.visible_entity_ids",
+                "type": "array",
+                "length": 3
+              },
+              {
+                "path": "$.shifts[0].projection.visible_entity_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].projection.visible_predicate_ids",
+                "type": "array",
+                "length": 2
+              },
+              {
+                "path": "$.shifts[0].projection.visible_predicate_ids[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].projection.rationale",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].candidate_roots",
+                "type": "array",
+                "length": 4
+              },
+              {
+                "path": "$.shifts[0].candidate_roots[0]",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].bridge",
+                "type": "str"
+              },
+              {
+                "path": "$.shifts[0].sub_task_style",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator",
+                "type": "object",
+                "keys": [
+                  "allow_corrections",
+                  "answer_off_graph",
+                  "max_reveals_per_question",
+                  "persona",
+                  "reveal_policy"
+                ]
+              },
+              {
+                "path": "$.simulator.reveal_policy",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.answer_off_graph",
+                "type": "bool"
+              },
+              {
+                "path": "$.simulator.max_reveals_per_question",
+                "type": "int"
+              },
+              {
+                "path": "$.simulator.persona",
+                "type": "str"
+              },
+              {
+                "path": "$.simulator.allow_corrections",
+                "type": "bool"
+              },
+              {
+                "path": "$.difficulty",
+                "type": "object",
+                "keys": [
+                  "baseline_pass_rate",
+                  "fuzzed_entities",
+                  "hidden_constraints",
+                  "hidden_entities",
+                  "max_entity_depth",
+                  "max_shift_severity",
+                  "mean_shift_severity",
+                  "num_candidate_roots",
+                  "num_implicit_shifts",
+                  "num_pivot_options",
+                  "num_shifts",
+                  "pruned_entities",
+                  "pruned_predicates",
+                  "total_constraints",
+                  "visible_constraints",
+                  "visible_entities"
+                ]
+              },
+              {
+                "path": "$.difficulty.visible_constraints",
+                "type": "int"
+              }
+            ]
           }
         }
       },
