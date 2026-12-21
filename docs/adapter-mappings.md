@@ -2,7 +2,7 @@
 
 ## Contract
 
-Adapters are deterministic transformations of parsed source records. They do not edit, filter, overwrite, or redistribute upstream files. Each output carries the source record identifier, source URI, immutable revision supplied by the caller, licence state, canonical-JSON SHA-256, and a machine-readable mapping report. The canonical hash is not a byte-level source-file checksum.
+Adapters are deterministic transformations of parsed source records. They do not edit, filter, overwrite, or redistribute upstream files. Each output carries the source record identifier, source URI, immutable revision supplied by the caller, source file path and byte-level SHA-256 (when produced through the CLI), licence state, canonical-JSON record SHA-256, and a machine-readable mapping report. The canonical hash is not a byte-level source-file checksum.
 
 Raw source objects are excluded from normalized output by default. Including a raw source object requires both a verified licence state and an explicit privacy-review decision. Any source whose declared licence includes NC also requires an explicit confirmation that the intended use is non-commercial; the CLI enforces this before writing output. Keep upstream files immutable and separately compute byte-level file checksums.
 
@@ -11,7 +11,7 @@ Raw source objects are excluded from normalized output by default. Including a r
 | Source | Normalized input | Gold interpretation mapping | Preserved / unmapped |
 |---|---|---|---|
 | ThoughtTrace | User message text and ordered message objects | Each self-reported message-level reason becomes a self-reported-reason interpretation with label and evidence path | Message reactions remain inside source-native message objects and are not intent labels. Task summary/expectation remain context. Survey and model/session fields are retained in provenance metadata. |
-| WildChat | User turns and ordered utterance objects | None. The inspected schema supplies no gold intent annotation; empty interpretations are deliberate. | All utterance-level fields and top-level metadata are retained. Hashed IP, location, headers and moderation data are privacy-sensitive. |
+| WildChat | User turns and ordered utterance objects | None. The inspected schema supplies no gold intent annotation; empty interpretations are deliberate. | Conversation text and non-linkable metadata are retained. Hashed IP, state/country and request headers are excluded by default and reported as preserved-only. The adapter requires explicit content-rights review because ODC-By covers the database, not necessarily individual contents. |
 | IntentGrasp | Question text, context and options | Every answer_intent becomes a gold intent; answer_index and all options are retained | Metadata includes original task/split, text form, synthetic/sensitive flags and domain/topic. Multiple correct answers are supported. |
 | UserIntentBench | Initial visible prompt | None yet. Graph nodes and hidden oracle intent are not flattened into generic labels. | Oracle graph, projections, candidate roots, scheduled shifts, simulator, difficulty, evidence, generation provenance and image assets remain source-native. Graph/image mapping is pending. |
 
