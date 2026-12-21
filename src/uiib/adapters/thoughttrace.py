@@ -13,6 +13,7 @@ def adapt_record(
     licence_status: str = "unverified", include_source_record: bool = False,
     licence_notes: str | None = "Dataset card declares CC BY 4.0; retain attribution and assess privacy/data-protection obligations.",
     privacy_reviewed: bool = False,
+    non_commercial_use_confirmed: bool = False,
 ) -> dict[str, Any]:
     messages = source_record.get("messages") or []
     conversation = []
@@ -58,7 +59,7 @@ def adapt_record(
         source_name="ThoughtTrace", source_record=source_record,
         source_record_id=source_record.get("id"), source_uri=source_uri,
         source_revision=source_revision, licence_identifier=licence_identifier,
-        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed,
+        licence_evidence_uri=licence_evidence_uri, licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed,
         input_text=user_text, conversation=conversation, context=context,
         interpretations=reasons, source_metadata=metadata,
         mapping_report=report, include_source_record=include_source_record,
