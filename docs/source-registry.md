@@ -11,7 +11,7 @@ Status reflects evidence retrieved from immutable Hugging Face revisions and the
 
 ## Sample ingestion evidence
 
-- GitHub Actions ingestion and validation run: [run #?](https://github.com/guptavineet1166/UIIB/actions).
+- GitHub Actions ingestion and validation run: [run #114](https://github.com/guptavineet1166/UIIB/actions/runs/50774314404).
 - Three normalized sample records are committed under `data/samples/`: one ThoughtTrace, one WildChat metadata-only, and one UserIntentBench research_text task.
 - IntentGrasp remains blocked by its non-commercial licence condition; no user confirmation has been supplied.
 - The ingestion manifest records immutable revisions, source paths, source checksums, canonical record hashes, per-task licence evidence and mapping reports.
