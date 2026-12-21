@@ -4,7 +4,7 @@ UIIB is an open, provenance-preserving benchmark and tooling project for studyin
 
 ## Project status
 
-**Status: adapter implementation in progress.** The repository contains four source adapter modules, a versioned normalized-record schema, field-level mapping-loss reports, JSON/JSONL/Parquet readers, fixture tests, and a GitHub Actions test workflow. The adapters are not yet validated against pinned full source releases; upstream evaluation/judge parity and full corpus ingestion remain pending.
+**Status: four adapter modules implemented; two pinned sample records ingested.** ThoughtTrace has one normalized sample; WildChat has one metadata-only sample. IntentGrasp is blocked pending non-commercial-use confirmation under CC BY-NC-SA 4.0. UserIntentBench graph-aware mapping is pending access to canonical manifest and task JSON files. Full corpus ingestion and upstream evaluation/judge parity remain pending.
 
 Do not treat adapter code as proof of full dataset integration or redistribution rights.
 
@@ -22,7 +22,7 @@ Do not treat adapter code as proof of full dataset integration or redistribution
 ```text
 schemas/       Versioned JSON Schemas for normalized records
 src/uiib/      Validation, source readers, and transformation utilities
-adapters/      Source-specific ingestion adapters
+scripts/       Pinned sample-ingestion workflow\nadapters/      Source-specific ingestion adapters
 data/          Manifests and instructions; no third-party data bundled
 docs/          Architecture, provenance, licensing, and evaluation notes
 tests/         Contract and regression tests
@@ -49,21 +49,21 @@ pytest
 uiib validate path/to/records.jsonl
 
 # ThoughtTrace JSONL
-uiib adapt thoughttrace path/to/ThoughtTrace.jsonl --output build/thoughttrace.uiib.jsonl --revision b21f76dbcb13d3280257d83dcb57605120ccbe99
+uiib adapt thoughttrace path/to/ThoughtTrace.jsonl --output build/thoughttrace.uiib.jsonl --revision 0420f3d8499e477098aac7771fe9c066f2340fb3
 
 # WildChat Parquet shard; review individual content rights before exporting
-uiib adapt wildchat path/to/train-00000-of-00086.parquet --output build/wildchat.uiib.jsonl --revision c827c6d --content-rights-reviewed
+uiib adapt wildchat path/to/train-00000-of-00086.parquet --output build/wildchat.uiib.jsonl --revision c827c6df8fcf008219ffaffa4d1dd77491099367 --content-rights-reviewed
 
 # IntentGrasp Parquet; CC BY-NC-SA requires non-commercial-use confirmation
-uiib adapt intentgrasp path/to/train.parquet --output build/intentgrasp.uiib.jsonl --revision f8d0bdf --non-commercial-use-confirmed
+uiib adapt intentgrasp path/to/train.parquet --output build/intentgrasp.uiib.jsonl --revision f8d0bdf586aeb64bf9309e6cf3ea3d0bd4b617e6 --non-commercial-use-confirmed
 
 # UserIntentBench JSON/JSONL with per-task manifest joins
 uiib adapt userintentbench path/to/instances.jsonl --manifest path/to/manifest.json --output build/userintentbench.uiib.jsonl --revision e318dd0f38661649008bd041f24e0cf358bf18ee
 ```
 
-## Data and licensing policy
+## Pinned sample ingestion\n\nRun `python scripts/ingest_samples.py --output-dir data/samples` to reproduce the two currently permitted sample exports. IntentGrasp is skipped by default; pass `--non-commercial-use-confirmed` only after confirming the intended use complies with CC BY-NC-SA 4.0. See [data/samples/README.md](data/samples/README.md) and [docs/source-lock.md](docs/source-lock.md).\n\n## Data and licensing policy
 
-No upstream dataset records are included in this repository. The CLI computes a byte-level SHA-256 for each input file and stores it with the source revision on normalized records. Parquet ingestion requires the optional pyarrow dependency. Before importing or redistributing any source material, record the exact source URL, revision or release, retrieval date, file-level licence evidence, attribution requirements, and permitted operations. A repository-level licence does not override upstream dataset terms.
+No full upstream source files or raw source records are included. `data/samples/` contains two normalized, pinned sample records and an ingestion ledger. ThoughtTrace includes one attributed CC BY 4.0 normalized example; WildChat is metadata-only and excludes conversation text. The sample workflow records upstream LFS SHA-256 metadata; it does not download or locally re-hash full source shards. The CLI computes a byte-level SHA-256 for any local input file it ingests. Parquet ingestion requires the optional pyarrow dependency. Before importing or redistributing any source material, record the exact source URL, revision or release, retrieval date, file-level licence evidence, attribution requirements, and permitted operations. A repository-level licence does not override upstream dataset terms.
 
 See [docs/source-and-licensing-policy.md](docs/source-and-licensing-policy.md), [docs/adapter-mappings.md](docs/adapter-mappings.md), and [docs/source-lock.md](docs/source-lock.md).
 
