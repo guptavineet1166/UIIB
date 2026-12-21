@@ -135,3 +135,25 @@ def test_source_file_sha256_is_byte_level(tmp_path):
     payload = b'{"id":"a"}\\n'
     path.write_bytes(payload)
     assert sha256_file(path) == hashlib.sha256(payload).hexdigest()
+
+
+def test_wildchat_metadata_only_does_not_export_content_or_require_content_rights_review():
+    source = {
+        "conversation_hash": "wc-meta-1", "model": "gpt-test",
+        "timestamp": "2023-01-01T00:00:00", "turn": 1, "language": "en",
+        "conversation": [
+            {"role": "user", "content": "private prompt", "hashed_ip": "hash", "country": "XX"},
+            {"role": "assistant", "content": "private response"},
+        ],
+        "hashed_ip": "hash", "country": "XX",
+    }
+    out = adapt_wildchat(source, source_revision=REV, metadata_only=True)
+    assert out["input"]["text"] == ""
+    assert out["input"]["conversation"] == [
+        {"role": "user", "content_char_count": 13},
+        {"role": "assistant", "content_char_count": 16},
+    ]
+    assert "private prompt" not in str(out)
+    assert "hashed_ip" not in str(out)
+    assert out["transformation"]["lossiness"] == "partial"
+    assert_valid(out)
