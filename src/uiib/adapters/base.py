@@ -1,8 +1,11 @@
 """Shared, loss-accounted adapter primitives. Never mutate source records."""
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
+from datetime import date, datetime
+from decimal import Decimal
 from copy import deepcopy
 from typing import Any, Iterable
 
@@ -10,9 +13,30 @@ from typing import Any, Iterable
 ADAPTER_VERSION = "0.1.0"
 
 
+def json_safe(value: Any) -> Any:
+    """Convert Arrow and Python scalar values to JSON-compatible values."""
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    if isinstance(value, bytes):
+        return {"__bytes_base64__": base64.b64encode(value).decode("ascii")}
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {str(key): json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if hasattr(value, "item"):
+        return json_safe(value.item())
+    if hasattr(value, "tolist"):
+        return json_safe(value.tolist())
+    raise TypeError(f"unsupported source value for JSON serialization: {type(value).__name__}")
+
+
 def canonical_sha256(value: Any) -> str:
     """Hash canonical JSON representation (not the source file's byte checksum)."""
-    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    payload = json.dumps(json_safe(value), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -44,6 +68,10 @@ def make_record(
         raise ValueError("source_revision is required; use an immutable commit or dataset revision")
     if licence_status not in {"verified", "unverified", "restricted", "unknown"}:
         raise ValueError(f"invalid licence_status: {licence_status}")
+    source_record = json_safe(source_record)
+    source_metadata = json_safe(source_metadata or {})
+    context = json_safe(context) if context is not None else None
+    conversation = json_safe(conversation) if conversation is not None else None
     source_hash = canonical_sha256(source_record)
     source_id = str(source_record_id) if source_record_id is not None else source_hash
     return {
