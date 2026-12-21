@@ -70,10 +70,13 @@ def adapt_record(
     }
     report = [
         {"source_path": "initial_prompt", "target_path": "input.text", "action": "mapped", "note": "Only the initial visible prompt is normalized as input text."},
-        {"source_path": "intent_graph/oracle_intent_graph/projection/shift_schedule/candidate_roots/simulator_config/difficulty/evidence/provenance", "target_path": "transformation.source_record", "action": "preserved_only", "note": "Graph semantics, visibility, latent intent, shift deltas and generation metadata remain source-native pending a versioned graph schema."},
-        {"source_path": "images/*", "target_path": "provenance.source_metadata", "action": "preserved_only", "note": "Image assets are referenced, not copied or redistributed by this adapter."},
         {"source_path": "manifest.license", "target_path": "provenance.licence", "action": "mapped", "note": "Per-task licence must be passed from manifest; never infer from repository-wide licence tags."},
     ]
+    graph_keys = ("intent_graph", "oracle_intent_graph", "projection", "shift_schedule", "candidate_roots", "simulator_config", "difficulty", "evidence", "provenance")
+    if any(key in source_record for key in graph_keys):
+        report.append({"source_path": "/".join(graph_keys), "target_path": "source file only", "action": "preserved_only", "note": "Graph semantics, visibility, latent intent, shift deltas and generation metadata remain source-native pending a versioned graph schema."})
+    if source_record.get("images") or manifest_entry.get("images"):
+        report.append({"source_path": "images/*", "target_path": "source asset files only", "action": "preserved_only", "note": "Image assets are referenced, not copied or redistributed by this adapter."})
     record = make_record(
         source_name="UserIntentBench", source_record=source_record,
         source_record_id=str(task_id) if task_id is not None else None,
