@@ -1,6 +1,7 @@
 """Read-only source readers for JSON, JSONL and Parquet."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any, Iterator
@@ -42,3 +43,12 @@ def iter_source_records(path: str | Path) -> Iterator[dict[str, Any]]:
                 yield row
         return
     raise ValueError(f"unsupported source format: {suffix}; use .json, .jsonl or .parquet")
+
+
+def sha256_file(path: str | Path, chunk_size: int = 4 * 1024 * 1024) -> str:
+    """Compute a byte-level SHA-256 without loading the entire source file into memory."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(chunk_size), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
