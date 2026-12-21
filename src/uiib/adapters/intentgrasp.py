@@ -9,7 +9,7 @@ def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
     source_uri: str = "https://huggingface.co/datasets/yuweiyin/IntentGrasp",
     licence_identifier: str | None = "CC-BY-NC-SA-4.0",
-    licence_evidence_uri: str | None = "https://huggingface.co/datasets/yuweiyin/IntentGrasp/blob/main/README.md",
+    licence_evidence_uri: str | None = "https://huggingface.co/datasets/yuweiyin/IntentGrasp/blob/f8d0bdf/README.md",
     licence_status: str = "unverified", include_source_record: bool = False,
     licence_notes: str | None = "Dataset card declares CC BY-NC-SA 4.0; non-commercial and share-alike conditions apply. Review 49 upstream corpus attributions/licences.",
     privacy_reviewed: bool = False,
