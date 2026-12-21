@@ -7,6 +7,7 @@ from .base import make_record, message_text, finalize
 
 def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
+    source_file_path: str | None = None, source_file_sha256: str | None = None,
     source_uri: str = "https://huggingface.co/datasets/allenai/WildChat-4.8M",
     licence_identifier: str | None = "ODC-By",
     licence_evidence_uri: str | None = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/623d9fd5d52ec67850ba45282fa02823baa7a6ed/LICENSE.md",
@@ -51,8 +52,8 @@ def adapt_record(
     record = make_record(
         source_name="WildChat", source_record=source_record,
         source_record_id=source_record.get("conversation_hash"),
-        source_uri=source_uri, source_revision=source_revision,
-        licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
+        source_uri=source_uri, source_revision=source_revision, source_file_path=source_file_path,
+        source_file_sha256=source_file_sha256, licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
         licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed,
         content_rights_reviewed=content_rights_reviewed, input_text="\n".join(user_texts),
         conversation=conversation, source_metadata=metadata, interpretations=[],
