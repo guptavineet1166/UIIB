@@ -19,8 +19,8 @@ def adapt_record(
     report = [
         {"source_path": "messages[*].content", "target_path": "input.conversation", "action": "mapped", "note": "Message sequence and speaker role retained."},
         {"source_path": "messages[*].reasons", "target_path": "interpretations", "action": "mapped", "note": "Self-reported user reasons are intent evidence, not inferred labels."},
-        {"source_path": "messages[*].reactions", "target_path": "transformation.source_record", "action": "preserved_only", "note": "Assistant-response reactions are not user-intent labels; original source file remains unchanged."},
-        {"source_path": "survey_answers", "target_path": "provenance.source_metadata", "action": "preserved_only", "note": "Demographic/survey data are not normalized; original source file remains unchanged. Raw record copying is opt-in and privacy-sensitive."},
+        {"source_path": "messages[*].reactions", "target_path": "input.conversation[*].reactions", "action": "mapped", "note": "Assistant-response reactions remain in the source-native message object and are not promoted to intent labels."},
+        {"source_path": "all top-level fields except id/messages", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Survey answers, task summaries, model and session metadata are retained; privacy review is required before sharing."},
     ]
     for index, message in enumerate(messages):
         if not isinstance(message, dict):
