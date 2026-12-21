@@ -264,10 +264,13 @@ def main() -> None:
                             "predicate_count": len(predicates) if isinstance(predicates, list) else 0,
                         }
                         if "base" not in examples:
+                            profile["structure"] = shape(record)
                             examples["base"] = profile
                         if profile["shift_count"] > 0 and "shifting" not in examples:
+                            profile["structure"] = shape(record)
                             examples["shifting"] = profile
                         if profile["image_count"] > 0 and "multimodal" not in examples:
+                            profile["structure"] = shape(record)
                             examples["multimodal"] = profile
                     except Exception as exc:
                         errors.append({"file": filename, "error": type(exc).__name__ + ": " + str(exc)[:300]})
