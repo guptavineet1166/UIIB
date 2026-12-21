@@ -8,6 +8,7 @@ from .base import make_record, finalize
 def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
     source_file_path: str | None = None, source_file_sha256: str | None = None,
+    manifest_file_path: str | None = None, manifest_file_sha256: str | None = None,
     manifest_entry: dict[str, Any] | None = None,
     source_uri: str = "https://huggingface.co/datasets/JingmingChen/UserIntentBench",
     licence_identifier: str | None = None,
@@ -64,6 +65,8 @@ def adapt_record(
         "track": track,
         "setting": manifest_entry.get("setting") or source_record.get("setting"),
         "manifest_entry": manifest_entry,
+        "manifest_file_path": manifest_file_path,
+        "manifest_file_sha256": manifest_file_sha256,
         "contains_hidden_answer": any(
             key in source_record for key in ("hidden_answer", "oracle_intent_graph", "intent_graph")
         ),
