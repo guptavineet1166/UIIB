@@ -123,6 +123,24 @@ def main() -> None:
             "file_count": len(item.get("files", [])),
             "error": item.get("error"),
         }, ensure_ascii=False))
+    report["dataset_search"] = {}
+    for query in ("UserIntentBench", "User Intent Bench", "user-intent-bench"):
+        try:
+            hits = list(api.list_datasets(search=query, limit=20))
+            report["dataset_search"][query] = [
+                {
+                    "id": hit.id,
+                    "private": getattr(hit, "private", None),
+                    "gated": getattr(hit, "gated", None),
+                    "downloads": getattr(hit, "downloads", None),
+                    "last_modified": str(getattr(hit, "last_modified", None)),
+                }
+                for hit in hits
+            ]
+        except Exception as exc:
+            report["dataset_search"][query] = {
+                "error": type(exc).__name__ + ": " + str(exc)[:800]
+            }
     Path("reports").mkdir(exist_ok=True)
     Path("reports/huggingface-source-inspection.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
