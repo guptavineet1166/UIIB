@@ -44,16 +44,28 @@ The schema is an initial interoperability contract, not a claim that all source 
 Python 3.10+ is the initial target.
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,parquet]"
 pytest
 uiib validate path/to/records.jsonl
+
+# ThoughtTrace JSONL
+uiib adapt thoughttrace path/to/ThoughtTrace.jsonl --output build/thoughttrace.uiib.jsonl --revision b21f76dbcb13d3280257d83dcb57605120ccbe99
+
+# WildChat Parquet shard; review individual content rights before exporting
+uiib adapt wildchat path/to/train-00000-of-00086.parquet --output build/wildchat.uiib.jsonl --revision c827c6d --content-rights-reviewed
+
+# IntentGrasp Parquet; CC BY-NC-SA requires non-commercial-use confirmation
+uiib adapt intentgrasp path/to/train.parquet --output build/intentgrasp.uiib.jsonl --revision f8d0bdf --non-commercial-use-confirmed
+
+# UserIntentBench JSON/JSONL with per-task manifest joins
+uiib adapt userintentbench path/to/instances.jsonl --manifest path/to/manifest.json --output build/userintentbench.uiib.jsonl --revision e318dd0f38661649008bd041f24e0cf358bf18ee
 ```
 
 ## Data and licensing policy
 
-No upstream dataset records are included in this repository at scaffold stage. Before importing or redistributing any source material, record the exact source URL, revision or release, retrieval date, file-level licence evidence, attribution requirements, and permitted operations. A repository-level licence does not override upstream dataset terms.
+No upstream dataset records are included in this repository. The CLI computes a byte-level SHA-256 for each input file and stores it with the source revision on normalized records. Parquet ingestion requires the optional pyarrow dependency. Before importing or redistributing any source material, record the exact source URL, revision or release, retrieval date, file-level licence evidence, attribution requirements, and permitted operations. A repository-level licence does not override upstream dataset terms.
 
-See [docs/source-and-licensing-policy.md](docs/source-and-licensing-policy.md).
+See [docs/source-and-licensing-policy.md](docs/source-and-licensing-policy.md), [docs/adapter-mappings.md](docs/adapter-mappings.md), and [docs/source-lock.md](docs/source-lock.md).
 
 ## Contribution principle
 
