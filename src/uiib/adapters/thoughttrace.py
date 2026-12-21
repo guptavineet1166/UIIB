@@ -9,7 +9,7 @@ def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
     source_uri: str = "https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace",
     licence_identifier: str | None = "CC-BY-4.0",
-    licence_evidence_uri: str | None = "https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace",
+    licence_evidence_uri: str | None = "https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace/blob/b21f76dbcb13d3280257d83dcb57605120ccbe99/README.md",
     licence_status: str = "unverified", include_source_record: bool = False,
     licence_notes: str | None = "Dataset card declares CC BY 4.0; retain attribution and assess privacy/data-protection obligations.",
     privacy_reviewed: bool = False,
