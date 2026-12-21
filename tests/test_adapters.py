@@ -44,6 +44,7 @@ def test_wildchat_does_not_invent_gold_intent():
     out = adapt_wildchat(source, source_revision=REV)
     assert out["input"]["text"] == "Find a quiet hotel"
     assert out["interpretations"] == []
+    assert out["input"]["conversation"][0]["content"] == "Find a quiet hotel"
     assert_valid(out)
 
 
@@ -82,3 +83,13 @@ def test_canonical_hash_stable_and_raw_record_optional():
     b = adapt_intentgrasp(source, source_revision=REV)
     assert a["provenance"]["source_metadata"]["source_record_sha256_canonical_json"] == b["provenance"]["source_metadata"]["source_record_sha256_canonical_json"]
     assert "source_record" not in a["transformation"]
+
+
+def test_raw_source_export_requires_verified_licence_and_privacy_review():
+    source = {"id": "x", "question": "q"}
+    try:
+        adapt_intentgrasp(source, source_revision=REV, include_source_record=True)
+    except ValueError as exc:
+        assert "licence_status" in str(exc)
+    else:
+        raise AssertionError("raw source export must be gated")
