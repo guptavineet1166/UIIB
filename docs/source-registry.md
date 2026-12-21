@@ -1,24 +1,31 @@
 # Source registry and audit status
 
-This is a tracking template, not a declaration that source integration is complete.
+Status reflects evidence inspected during the current repository audit. "Adapter implemented" means code exists; it does not mean full corpus ingestion, upstream validation parity, or rights to redistribute source data have been established.
 
-| Resource | Canonical source | Data format / revision | Records inspected | Code inspected | Licence scope verified | Adapter status |
+| Resource | Canonical data source | Observed format / scope | Source records inspected this audit | Upstream code inspected | Licence evidence inspected | Adapter |
 |---|---|---|---:|---|---|---|
-| ThoughtTrace | TBD: pin canonical repository and dataset revision | TBD | 0 in this repository | 0 in this repository | No | Not implemented |
-| WildChat | TBD: pin canonical dataset and release | TBD | 0 in this repository | 0 in this repository | No | Not implemented |
-| IntentGrasp | TBD: pin canonical repository and dataset revision | TBD | 0 in this repository | 0 in this repository | No | Not implemented |
-| UserIntentBench | TBD: resolve canonical source and access | TBD | 0 in this repository | 0 in this repository | No | Not implemented |
+| ThoughtTrace | [SCAI-JHU/ThoughtTrace](https://huggingface.co/datasets/SCAI-JHU/ThoughtTrace); [project repo](https://github.com/thoughttrace-project/ThoughtTrace) | JSONL; conversation objects with messages, reasons, reactions, survey answers, task summary/expectation | 1 schema/preview row via dataset viewer; one notebook output example inspected | README, filter notebook inspected; no dedicated evaluator found in inspected tree | Dataset listing declares CC BY 4.0; exact current dataset revision/file-level scope still to pin | Implemented; live corpus test pending |
+| WildChat | [allenai/WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | Parquet; viewer reports train split with 3,199,860 rows and conversation/moderation/metadata columns | 1 viewer row inspected; binary Parquet shard not parsed in this audit | Upstream processing/evaluation code not inspected in this audit | Dataset card declares ODC-By; database licence does not itself settle rights in every contained item | Implemented; Parquet test pending |
+| IntentGrasp | [yuweiyin/IntentGrasp](https://huggingface.co/datasets/yuweiyin/IntentGrasp); [upstream repo link in card](https://github.com/YuweiYin/IntentGrasp) | Parquet and JSONL; all train/test and gem test configurations; structured context/question/options/answer arrays | Field schema and preview inspected; no raw Parquet shard parsed in this audit | Dataset card's loader description inspected; linked GitHub repository returned no matching main ref through current GitHub connection; judge/eval code remains uninspected | Dataset card declares CC BY-NC-SA 4.0; 49 upstream corpora require individual licence/provenance review | Implemented; live corpus test pending |
+| UserIntentBench | [Hugging Face dataset](https://huggingface.co/datasets/JingmingChen/UserIntentBench); [upstream repo named in card](https://github.com/jingmingjackchen/UserIntentBench) | 256 tasks: canonical per-instance JSON, manifest, Parquet browsing view, images; per-track and per-asset licence distinctions | README/task schema and manifest description inspected; no canonical instance JSON or manifest row parsed in this audit | Upstream GitHub tree unavailable through current GitHub connection; harness code not inspected | README states research tasks CC BY 4.0, coding tasks CC BY-NC-SA 4.0; image rights vary by source | Conservative prompt-only adapter implemented; graph/image mapping pending |
 
-## Audit checklist per resource
+## Current adapter contract
 
-- [ ] Confirm canonical project identity and maintainers.
-- [ ] Pin repository commit and dataset revision.
-- [ ] Inventory all JSON, JSONL, Parquet, and other data files.
-- [ ] Inspect actual records and nested field distributions.
-- [ ] Inspect schemas, validation code, annotation scripts, task generation, metrics, and judges.
-- [ ] Trace each data file to its licence and upstream provenance.
-- [ ] Build a source-to-UIIB field mapping with explicit loss accounting.
-- [ ] Add adapter tests and source-specific invariant tests.
-- [ ] Record total / inspected / pending counts.
+- Source files remain read-only. Adapters accept parsed records and return new objects.
+- Each output carries source name, record identifier, source URI, caller-supplied immutable revision, licence status, canonical-JSON SHA-256 and field-level mapping report.
+- Canonical JSON hash is not a byte-level source file checksum.
+- Raw source objects are omitted by default. `include_source_record=True` is opt-in and must only be used after rights and privacy review.
+- Unknown or unverified licences are never upgraded automatically.
+- UserIntentBench licence must be supplied from the per-task manifest; a repository-wide badge is insufficient.
 
-Do not mark an item complete based on a README description or a search-result excerpt alone.
+## Fixed-denominator status
+
+Accounting unit: four named source resources (one adapter and one source audit per resource).
+
+- Total: 4
+- Adapter code created: 4
+- Source record samples inspected: 4 resources have viewer/schema-level evidence; binary/canonical raw files parsed: 0
+- Fully audited and live-tested integrations: 0
+- Pending: four live-source adapter tests; source revision and byte checksum pinning; full file inventory; upstream validation/task-generation/evaluator/judge audit; privacy/licence review; UserIntentBench graph and image mapping.
+
+Do not interpret adapter-code completion as benchmark-data integration completion.
