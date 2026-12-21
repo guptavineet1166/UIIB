@@ -25,10 +25,11 @@ def test_thoughttrace_preserves_reasons_and_reactions_without_mutation():
         "survey_answers": [{"age": "30"}],
     }
     original = deepcopy(source)
-    out = adapt_thoughttrace(source, source_revision=REV, include_source_record=True)
+    out = adapt_thoughttrace(source, source_revision=REV, include_source_record=True, licence_status="verified", privacy_reviewed=True)
     assert source == original
     assert out["interpretations"][0]["intent_text"] == "I want options"
     assert out["transformation"]["source_record"] == source
+    assert out["transformation"]["lossiness"] == "partial"
     assert_valid(out)
 
 
