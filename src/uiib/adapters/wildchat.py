@@ -24,7 +24,8 @@ def adapt_record(
         if isinstance(message, dict):
             role = message.get("role") or message.get("type") or "unknown"
             content = message_text(message)
-            preserved_message = dict(message)
+            sensitive_keys = {"hashed_ip", "state", "country", "header"}
+            preserved_message = {key: value for key, value in message.items() if key not in sensitive_keys}
             preserved_message.setdefault("role", role)
             preserved_message.setdefault("content", content)
             conversation.append(preserved_message)
@@ -42,10 +43,11 @@ def adapt_record(
     report = [
         {"source_path": "conversation[*]", "target_path": "input.conversation", "action": "mapped", "note": "Conversation turn order and role/content retained."},
         {"source_path": "conversation_hash", "target_path": "provenance.source_record_id", "action": "mapped", "note": "Used as source record identifier."},
-        {"source_path": "all top-level fields except conversation/conversation_hash", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Model, moderation, redaction, location and request-header metadata retained; sensitive fields require privacy review."},
+        {"source_path": "all top-level fields except conversation/conversation_hash/sensitive location identifiers", "target_path": "provenance.source_metadata", "action": "mapped", "note": "Model, moderation and redaction metadata retained."},
+        {"source_path": "hashed_ip/state/country/header at conversation and top level", "target_path": "source file only", "action": "preserved_only", "note": "Potentially linkable IP/location/request-header metadata excluded from normalized output; original source file remains unchanged."},
         {"source_path": "gold_intent_annotation", "target_path": "interpretations", "action": "mapped", "note": "No gold intent annotation is supplied by this source; an empty array avoids inventing labels."},
     ]
-    metadata = {key: value for key, value in source_record.items() if key not in {"conversation", "conversation_hash"}}
+    metadata = {key: value for key, value in source_record.items() if key not in {"conversation", "conversation_hash", "hashed_ip", "state", "country", "header"}}
     record = make_record(
         source_name="WildChat", source_record=source_record,
         source_record_id=source_record.get("conversation_hash"),
