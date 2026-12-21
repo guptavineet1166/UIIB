@@ -16,3 +16,4 @@ jobs:
       - run: python -m compileall -q src tests
       - run: pytest -q
       - run: python -m uiib.cli --help
+      - run: python -c "from uiib.adapters import adapt_thoughttrace, adapt_wildchat, adapt_intentgrasp, adapt_userintentbench"
