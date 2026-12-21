@@ -189,6 +189,19 @@
         },
         "source_metadata": {
           "type": "object"
+        },
+        "source_file_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_file_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
         }
       }
     },
