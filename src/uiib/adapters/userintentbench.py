@@ -50,7 +50,9 @@ def adapt_record(
     )
     per_task_license = (
         manifest_entry.get("license") or manifest_entry.get("licence")
+        or manifest_entry.get("license_id") or manifest_entry.get("licence_id")
         or source_record.get("license") or source_record.get("licence")
+        or source_record.get("license_id") or source_record.get("licence_id")
     )
     if per_task_license and licence_identifier is None:
         licence_identifier = str(per_task_license)
