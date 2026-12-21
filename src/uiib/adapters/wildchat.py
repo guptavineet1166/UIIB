@@ -11,6 +11,7 @@ def adapt_record(
     licence_identifier: str | None = "ODC-By",
     licence_evidence_uri: str | None = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/main/LICENSE.md",
     licence_status: str = "unverified", include_source_record: bool = False,
+    privacy_reviewed: bool = False,
 ) -> dict[str, Any]:
     messages = source_record.get("conversation") or []
     conversation = []
