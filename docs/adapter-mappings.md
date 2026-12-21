@@ -2,31 +2,31 @@
 
 ## Contract
 
-Adapters are deterministic transformations of parsed source records. They do not edit, filter, overwrite, or redistribute upstream files. Each output carries the source record identifier, source URI, immutable revision supplied by the caller, licence state, canonical-JSON SHA-256, and a machine-readable mapping report. The canonical hash is **not** a byte-level source-file checksum.
+Adapters are deterministic transformations of parsed source records. They do not edit, filter, overwrite, or redistribute upstream files. Each output carries the source record identifier, source URI, immutable revision supplied by the caller, licence state, canonical-JSON SHA-256, and a machine-readable mapping report. The canonical hash is not a byte-level source-file checksum.
 
-Raw source objects are excluded from normalized output by default. Set `include_source_record=True` only for a local, access-controlled workflow whose source terms and privacy review permit retaining the raw object in the derived output. Keep the original source files immutable and separately checksummed at file level.
+Raw source objects are excluded from normalized output by default. Including a raw source object requires both a verified licence state and an explicit privacy-review decision. Keep upstream files immutable and separately compute byte-level file checksums.
 
-## Adapters
+## Adapter mappings
 
-| Source | Normalized input | Gold interpretation mapping | Preserved-only / intentionally unmapped |
+| Source | Normalized input | Gold interpretation mapping | Preserved / unmapped |
 |---|---|---|---|
-| ThoughtTrace | User message text plus ordered conversation | Each self-reported message-level `reasons[*]` item becomes a `self_reported_reason`; label and evidence path retained | Assistant `reactions`, survey/demographic data, model/session metadata. Task summary and expectation remain context, not gold labels. |
-| WildChat | User turns plus ordered conversation | None: inspected schema has no gold intent annotation | Moderation arrays, redaction flags, location, hashed IP, headers, model/time/turn/language. Sensitive metadata should be excluded from public exports. |
-| IntentGrasp | Question text with context and options retained separately | Every `answer_intent` item maps to a gold intent; `answer_index` and complete options retained | Full source metadata, including original task/split, text form, synthetic/sensitive flags and domain/topic. |
-| UserIntentBench | Initial visible prompt | None yet: graph nodes and hidden oracle intent are not flattened into generic labels | Oracle graph, projections, candidate roots, scheduled shifts, simulator, difficulty, evidence URLs, generation provenance and image assets. |
+| ThoughtTrace | User message text and ordered message objects | Each self-reported message-level reason becomes a self-reported-reason interpretation with label and evidence path | Message reactions remain inside source-native message objects and are not intent labels. Task summary/expectation remain context. Survey and model/session fields are retained in provenance metadata. |
+| WildChat | User turns and ordered utterance objects | None. The inspected schema supplies no gold intent annotation; empty interpretations are deliberate. | All utterance-level fields and top-level metadata are retained. Hashed IP, location, headers and moderation data are privacy-sensitive. |
+| IntentGrasp | Question text, context and options | Every answer_intent becomes a gold intent; answer_index and all options are retained | Metadata includes original task/split, text form, synthetic/sensitive flags and domain/topic. Multiple correct answers are supported. |
+| UserIntentBench | Initial visible prompt | None yet. Graph nodes and hidden oracle intent are not flattened into generic labels. | Oracle graph, projections, candidate roots, scheduled shifts, simulator, difficulty, evidence, generation provenance and image assets remain source-native. Graph/image mapping is pending. |
 
-## Important semantic boundaries
+## Semantic boundaries
 
 - An observed user message is not itself a gold intent.
 - ThoughtTrace reasons are self-reported explanations; reactions are feedback about assistant responses.
-- WildChat is conversational interaction data, not an annotated intent classification set.
-- IntentGrasp is a multiple-choice intent QA benchmark; multiple correct answers are valid.
-- UserIntentBench encodes latent/structured intent and scheduled intent changes. A graph-aware schema is required before normalizing these as UIIB interpretations.
+- WildChat is interaction data, not an annotated intent-classification set.
+- IntentGrasp is multiple-choice intent QA; multiple correct answers are valid.
+- UserIntentBench encodes structured latent intent and scheduled intent changes. A graph-aware schema is required before these are normalized as UIIB interpretations.
 
 ## Licence handling
 
-Licence identifiers default to `unverified` or `unknown`. The caller must supply the pinned source revision and licence state. UserIntentBench must pass the per-task manifest entry; repository-level tags are insufficient. The adapters do not grant rights to copy or redistribute any content.
+Licence identifiers default to unverified or unknown. The caller must supply a pinned source revision and licence state. UserIntentBench requires the per-task manifest entry; repository-wide licence badges are insufficient. The adapters do not grant rights to copy or redistribute content.
 
-## Remaining validation work
+## Remaining validation
 
-The adapters have fixture tests. Before declaring a source integration complete, run them against pinned upstream samples, compute byte-level checksums for each source file, inventory the complete corpus, inspect upstream validation/task-generation/evaluation code, and test image/graph handling against the official benchmark harness.
+Fixture tests are implemented. Full integration still requires pinned upstream samples, byte-level checksums, complete file inventories, upstream validation/task-generation/evaluation/judge inspection, privacy/licence review, and UserIntentBench graph/image mapping.
