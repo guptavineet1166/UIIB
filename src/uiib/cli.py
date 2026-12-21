@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from uiib.validate import validate_jsonl
-from uiib.io import iter_source_records
+from uiib.io import iter_source_records, sha256_file
 from uiib.adapters import (
     adapt_thoughttrace, adapt_wildchat, adapt_intentgrasp, adapt_userintentbench,
 )
@@ -67,10 +67,14 @@ def main() -> None:
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
+    source_path = Path(args.input)
+    source_checksum = sha256_file(source_path)
     with output.open("w", encoding="utf-8") as stream:
         for source_record in iter_source_records(args.input):
             kwargs = {
                 "source_revision": args.revision,
+                "source_file_path": source_path.name,
+                "source_file_sha256": source_checksum,
                 "include_source_record": args.include_source_record,
                 "privacy_reviewed": args.privacy_reviewed,
                 "non_commercial_use_confirmed": args.non_commercial_use_confirmed,
