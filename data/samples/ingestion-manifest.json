@@ -127,6 +127,120 @@
       "status": "blocked",
       "reason": "CC BY-NC-SA 4.0 requires explicit non-commercial-use confirmation.",
       "records_ingested": 0
+    },
+    "userintentbench": {
+      "repo": "UserIntentBench/UserIntentBench",
+      "revision": "3089d8e3c5725e1883426e2a6fbf3304746334ad",
+      "record_id": "latent-companies-and-products-0ee2aba6--v3-shifting",
+      "file_path": "instances/latent-companies-and-products-0ee2aba6--v3-shifting.json",
+      "file_sha256": "f3da382aec181ce6cfc85a3d520360577789b77391f0e6183aa713a5c16d7ddb",
+      "manifest_file_path": "manifest.json",
+      "manifest_file_sha256": "1cacdb42b91219c94218327ca2dd0884dfed101f3a3c34697e592f72db5b958e",
+      "status": "ingested",
+      "records_ingested": 1,
+      "source_record_id": "latent-companies-and-products-0ee2aba6--v3-shifting",
+      "source_record_sha256_canonical_json": "91831ebc7ce425bda70810aa0f0f1593d951934eb42c979b434587a934fa19d9",
+      "normalized_record_id": "userintentbench:latent-companies-and-products-0ee2aba6--v3-shifting:91831ebc7ce4",
+      "mapping_lossiness": "none_known",
+      "mapping_report": [
+        {
+          "source_path": "initial_prompt",
+          "target_path": "input.text",
+          "action": "mapped",
+          "note": "Only the initial user-facing prompt is model-facing text."
+        },
+        {
+          "source_path": "initial_images[*]",
+          "target_path": "input.images",
+          "action": "mapped",
+          "note": "Image references and role metadata are retained; image bytes are not copied."
+        },
+        {
+          "source_path": "instance_id",
+          "target_path": "provenance.source_record_id",
+          "action": "mapped",
+          "note": "Canonical task identifier."
+        },
+        {
+          "source_path": "setting/domain/multimodal",
+          "target_path": "provenance.source_metadata",
+          "action": "mapped",
+          "note": "Task descriptors are preserved as metadata, not silently injected into the prompt."
+        },
+        {
+          "source_path": "manifest_entry.track/license/setting/multimodal/images",
+          "target_path": "provenance.source_metadata.manifest_entry",
+          "action": "mapped",
+          "note": "Per-task track and licence are taken from the canonical manifest."
+        },
+        {
+          "source_path": "oracle_graph.root_id/domain/entities/predicates/metadata",
+          "target_path": "ground_truth.intent_graph.root_id/domain/nodes/edges/metadata",
+          "action": "mapped",
+          "note": "Entity and predicate objects remain source-native; this graph is evaluator-only."
+        },
+        {
+          "source_path": "projection",
+          "target_path": "ground_truth.projection",
+          "action": "mapped",
+          "note": "Initial visibility projection is evaluator metadata and is not exposed as model input."
+        },
+        {
+          "source_path": "candidate_roots",
+          "target_path": "ground_truth.candidate_roots",
+          "action": "mapped",
+          "note": "Verified alternative roots are retained as ambiguity ground truth."
+        },
+        {
+          "source_path": "shifts[*]",
+          "target_path": "ground_truth.shifts",
+          "action": "mapped",
+          "note": "Post-shift graphs, deltas, projections, triggers and redirect messages are preserved without flattening."
+        },
+        {
+          "source_path": "answer",
+          "target_path": "ground_truth.answer",
+          "action": "mapped",
+          "note": "Hidden task answer is retained separately and must not be supplied to the evaluated model."
+        },
+        {
+          "source_path": "difficulty",
+          "target_path": "ground_truth.difficulty",
+          "action": "mapped",
+          "note": "Benchmark difficulty metadata is preserved."
+        },
+        {
+          "source_path": "verification",
+          "target_path": "ground_truth.verification",
+          "action": "mapped",
+          "note": "Oracle/projection validation metadata is preserved for evaluator use."
+        },
+        {
+          "source_path": "simulator",
+          "target_path": "evaluation.simulator",
+          "action": "mapped",
+          "note": "Simulated-user configuration is evaluation-only."
+        },
+        {
+          "source_path": "eval_schedule",
+          "target_path": "evaluation.schedule",
+          "action": "mapped",
+          "note": "Evaluation schedule is kept separate from model-facing input."
+        },
+        {
+          "source_path": "provenance",
+          "target_path": "provenance.source_metadata.task_provenance",
+          "action": "mapped",
+          "note": "Generator/oracle model and task provenance are retained."
+        }
+      ],
+      "licence": {
+        "identifier": "cc-by-4.0",
+        "evidence_uri": "https://huggingface.co/datasets/UserIntentBench/UserIntentBench/blob/3089d8e3c5725e1883426e2a6fbf3304746334ad/README.md",
+        "status": "verified",
+        "notes": "The pinned README identifies research_text tasks as CC BY 4.0; manifest.json assigns this task CC BY 4.0. No image assets are referenced by this sample."
+      },
+      "track": "research_text"
     }
   }
 }
