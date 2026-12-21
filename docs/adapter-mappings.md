@@ -4,7 +4,7 @@
 
 Adapters are deterministic transformations of parsed source records. They do not edit, filter, overwrite, or redistribute upstream files. Each output carries the source record identifier, source URI, immutable revision supplied by the caller, licence state, canonical-JSON SHA-256, and a machine-readable mapping report. The canonical hash is not a byte-level source-file checksum.
 
-Raw source objects are excluded from normalized output by default. Including a raw source object requires both a verified licence state and an explicit privacy-review decision. Keep upstream files immutable and separately compute byte-level file checksums.
+Raw source objects are excluded from normalized output by default. Including a raw source object requires both a verified licence state and an explicit privacy-review decision. Any source whose declared licence includes NC also requires an explicit confirmation that the intended use is non-commercial; the CLI enforces this before writing output. Keep upstream files immutable and separately compute byte-level file checksums.
 
 ## Adapter mappings
 
@@ -25,7 +25,7 @@ Raw source objects are excluded from normalized output by default. Including a r
 
 ## Licence handling
 
-Licence identifiers default to unverified or unknown. The caller must supply a pinned source revision and licence state. UserIntentBench requires the per-task manifest entry; repository-wide licence badges are insufficient. The adapters do not grant rights to copy or redistribute content.
+Licence identifiers default to unverified or unknown. The caller must supply a pinned source revision and licence state. UserIntentBench requires the per-task manifest entry; repository-wide licence badges are insufficient. The adapters do not grant rights to copy or redistribute content. IntentGrasp and UserIntentBench coding-track records under CC BY-NC-SA require non-commercial-use confirmation; WildChat's ODC-By database licence does not by itself clear rights in individual conversation contents.
 
 ## Remaining validation
 
