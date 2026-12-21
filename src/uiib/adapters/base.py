@@ -51,6 +51,8 @@ def make_record(
     source_record_id: str | None,
     source_uri: str,
     source_revision: str,
+    source_file_path: str | None = None,
+    source_file_sha256: str | None = None,
     licence_identifier: str | None = None,
     licence_evidence_uri: str | None = None,
     licence_status: str = "unknown",
@@ -99,6 +101,8 @@ def make_record(
             "source_record_id": str(source_record_id) if source_record_id is not None else None,
             "source_uri": source_uri,
             "source_revision": source_revision,
+            "source_file_path": source_file_path,
+            "source_file_sha256": source_file_sha256,
             "licence": {
                 "identifier": licence_identifier,
                 "evidence_uri": licence_evidence_uri,
