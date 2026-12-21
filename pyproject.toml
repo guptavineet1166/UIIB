@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uiib"
+version = "0.1.0"
+description = "Provenance-preserving tools and schemas for intent interpretation benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "TBD — do not assume upstream dataset licences apply" }
+dependencies = ["jsonschema>=4.20,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6"]
+
+[project.scripts]
+uiib = "uiib.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
