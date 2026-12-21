@@ -14,6 +14,7 @@ def adapt_record(
     licence_status: str = "unknown", include_source_record: bool = False,
     licence_notes: str | None = "Licence is per task and asset; use the manifest and asset provenance rather than repository-level badges.",
     privacy_reviewed: bool = False,
+    non_commercial_use_confirmed: bool = False,
 ) -> dict[str, Any]:
     """Map only the visible initial prompt; keep intent graphs and shift schedules source-native.
 
@@ -72,7 +73,7 @@ def adapt_record(
         source_record_id=str(task_id) if task_id is not None else None,
         source_uri=source_uri, source_revision=source_revision,
         licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
-        licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, input_text=prompt,
+        licence_status=licence_status, licence_notes=licence_notes, privacy_reviewed=privacy_reviewed, non_commercial_use_confirmed=non_commercial_use_confirmed, input_text=prompt,
         context={"track": track}, interpretations=[], source_metadata=metadata,
         mapping_report=report, include_source_record=include_source_record,
     )
