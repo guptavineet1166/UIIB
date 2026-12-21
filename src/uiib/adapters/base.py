@@ -99,7 +99,7 @@ def message_text(message: Any) -> str:
 def loss_summary(report: Iterable[dict[str, str]]) -> tuple[str, list[str]]:
     rows = list(report)
     unmapped = sorted({row["source_path"] for row in rows if row.get("action") == "preserved_only"})
-    lossy = any(row.get("action") in {"omitted", "flattened", "approximated"} for row in rows)
+    lossy = any(row.get("action") in {"preserved_only", "omitted", "flattened", "approximated"} for row in rows)
     level = "partial" if lossy else "none_known"
     return level, unmapped
 
