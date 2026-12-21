@@ -110,7 +110,7 @@ def test_intentgrasp_requires_non_commercial_confirmation():
 
 def test_wildchat_requires_content_rights_review():
     try:
-        adapt_wildchat({"conversation_hash": "x", "conversation": []}, source_revision=REV)
+        adapt_wildchat({"conversation_hash": "x", "conversation": [{"role": "user", "content": "prompt"}]}, source_revision=REV)
     except ValueError as exc:
         assert "content-rights review" in str(exc)
     else:
@@ -154,6 +154,7 @@ def test_wildchat_metadata_only_does_not_export_content_or_require_content_right
         {"role": "assistant", "content_char_count": 16},
     ]
     assert "private prompt" not in str(out)
-    assert "hashed_ip" not in str(out)
+    assert "'hash'" not in str(out)
+    assert "'XX'" not in str(out)
     assert out["transformation"]["lossiness"] == "partial"
     assert_valid(out)
