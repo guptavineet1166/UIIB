@@ -22,10 +22,23 @@ def adapt_record(
     """
     manifest_entry = manifest_entry or {}
     prompt = None
-    for key in ("initial_prompt", "prompt", "user_prompt", "initial_user_prompt"):
-        if isinstance(source_record.get(key), str):
-            prompt = source_record[key]
+    for key in ("initial_prompt", "prompt", "user_prompt", "initial_user_prompt", "initial_message"):
+        candidate = source_record.get(key)
+        if isinstance(candidate, str):
+            prompt = candidate
             break
+        if isinstance(candidate, dict):
+            for nested_key in ("text", "content", "prompt", "message"):
+                if isinstance(candidate.get(nested_key), str):
+                    prompt = candidate[nested_key]
+                    break
+            if prompt is not None:
+                break
+    if prompt is None and isinstance(source_record.get("input"), dict):
+        for nested_key in ("text", "content", "prompt"):
+            if isinstance(source_record["input"].get(nested_key), str):
+                prompt = source_record["input"][nested_key]
+                break
     if prompt is None:
         prompt = ""
     task_id = (
