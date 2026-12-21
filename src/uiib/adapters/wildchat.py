@@ -9,7 +9,7 @@ def adapt_record(
     source_record: dict[str, Any], *, source_revision: str,
     source_uri: str = "https://huggingface.co/datasets/allenai/WildChat-4.8M",
     licence_identifier: str | None = "ODC-By",
-    licence_evidence_uri: str | None = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/main/LICENSE.md",
+    licence_evidence_uri: str | None = "https://huggingface.co/datasets/allenai/WildChat-4.8M/blob/623d9fd5d52ec67850ba45282fa02823baa7a6ed/LICENSE.md",
     licence_status: str = "unverified", include_source_record: bool = False,
     licence_notes: str | None = "ODC-By covers database rights, not necessarily individual conversation contents; assess content, privacy and data-protection rights separately.",
     privacy_reviewed: bool = False,
