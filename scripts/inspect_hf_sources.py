@@ -272,10 +272,6 @@ def main() -> None:
                 }
                 item["candidate_file_count"] = len(instance_files) + (1 if manifest_info["present"] else 0) + 1
         except Exception as exc:
-                        structures.append({"file": filename, "inspection_error": type(exc).__name__ + ": " + str(exc)})
-                item["structural_inspection"] = structures
-                item["candidate_file_count"] = len(candidates)
-        except Exception as exc:
             item.update({
                 "status": "unavailable",
                 "error_type": type(exc).__name__,
