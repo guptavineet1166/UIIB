@@ -8365,6 +8365,124 @@
           "setting",
           "track"
         ],
+        "sample_entries_by_track": {
+          "coding": [
+            {
+              "instance_id": "latent-coding-sbs-ef1492cc",
+              "track": "coding",
+              "license": "cc-by-nc-sa-4.0",
+              "setting": "latent",
+              "multimodal": true,
+              "images": [
+                "images/coding/sbs/Food_Recipes.jpg",
+                "images/coding/sbs/Languages.jpg",
+                "images/coding/sbs/Movies.jpg",
+                "images/coding/sbs/News.jpg",
+                "images/coding/sbs/On_Demand_Streaming.jpg",
+                "images/coding/sbs/TV_Programs.jpg"
+              ]
+            },
+            {
+              "instance_id": "shifting-coding-marketingprofs-9828dc25",
+              "track": "coding",
+              "license": "cc-by-nc-sa-4.0",
+              "setting": "shifting",
+              "multimodal": true,
+              "images": [
+                "images/coding/marketingprofs/article.jpg",
+                "images/coding/marketingprofs/class.jpg",
+                "images/coding/marketingprofs/dashboard.jpg",
+                "images/coding/marketingprofs/event.jpg",
+                "images/coding/marketingprofs/events.jpg",
+                "images/coding/marketingprofs/home.jpg",
+                "images/coding/marketingprofs/home_login.jpg",
+                "images/coding/marketingprofs/login.jpg",
+                "images/coding/marketingprofs/resources.jpg"
+              ]
+            },
+            {
+              "instance_id": "shifting-coding-habitatetc-d0012547",
+              "track": "coding",
+              "license": "cc-by-nc-sa-4.0",
+              "setting": "shifting",
+              "multimodal": false,
+              "images": []
+            }
+          ],
+          "research_multimodal": [
+            {
+              "instance_id": "visual-places--landmarks--and-g-34ec7a39",
+              "track": "research_multimodal",
+              "license": "cc-by-4.0",
+              "setting": "latent",
+              "multimodal": true,
+              "images": [
+                "images/visual-places--landmarks--and-g-34ec7a39/E29.jpg",
+                "images/visual-places--landmarks--and-g-34ec7a39/E33.jpg",
+                "images/visual-places--landmarks--and-g-34ec7a39/E39.jpg",
+                "images/visual-places--landmarks--and-g-34ec7a39/E41.jpg",
+                "images/visual-places--landmarks--and-g-34ec7a39/E49.jpg",
+                "images/visual-places--landmarks--and-g-34ec7a39/E50.jpg"
+              ]
+            },
+            {
+              "instance_id": "visual-literature-and-publishin-5b1f6976--v1-alt_breadth",
+              "track": "research_multimodal",
+              "license": "cc-by-4.0",
+              "setting": "latent",
+              "multimodal": true,
+              "images": [
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E41.jpg",
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E43.jpg",
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E45.jpg",
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E49.jpg",
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E54.jpg",
+                "images/visual-literature-and-publishin-5b1f6976--v1-alt_breadth/E60.jpg"
+              ]
+            },
+            {
+              "instance_id": "visual-literature-and-publishin-d21e1aa5",
+              "track": "research_multimodal",
+              "license": "cc-by-4.0",
+              "setting": "shifting",
+              "multimodal": true,
+              "images": [
+                "images/visual-literature-and-publishin-d21e1aa5/E28.png",
+                "images/visual-literature-and-publishin-d21e1aa5/E39.jpg",
+                "images/visual-literature-and-publishin-d21e1aa5/E42.png",
+                "images/visual-literature-and-publishin-d21e1aa5/E46.jpg",
+                "images/visual-literature-and-publishin-d21e1aa5/E54.webp",
+                "images/visual-literature-and-publishin-d21e1aa5/E55.jpg"
+              ]
+            }
+          ],
+          "research_text": [
+            {
+              "instance_id": "shifting-sports-and-athletes-99565820",
+              "track": "research_text",
+              "license": "cc-by-4.0",
+              "setting": "shifting",
+              "multimodal": false,
+              "images": []
+            },
+            {
+              "instance_id": "latent-companies-and-products-eac408a7--v1-reroot",
+              "track": "research_text",
+              "license": "cc-by-4.0",
+              "setting": "latent",
+              "multimodal": false,
+              "images": []
+            },
+            {
+              "instance_id": "latent-literature-and-publishin-84fd3d32--v3-shifting",
+              "track": "research_text",
+              "license": "cc-by-4.0",
+              "setting": "shifting",
+              "multimodal": false,
+              "images": []
+            }
+          ]
+        },
         "track_counts": {
           "coding": 93,
           "research_multimodal": 71,
@@ -8516,6 +8634,13 @@
           "base": {
             "file": "instances/latent-arts--music--and-film-11a781d4--v2-alt_breadth.json",
             "instance_id": "latent-arts--music--and-film-11a781d4--v2-alt_breadth",
+            "manifest_entry": {
+              "track": "research_text",
+              "license": "cc-by-4.0",
+              "setting": "latent",
+              "multimodal": false,
+              "images": []
+            },
             "top_level_keys": [
               "answer",
               "candidate_roots",
@@ -8582,6 +8707,20 @@
           "multimodal": {
             "file": "instances/latent-coding-1daycloud-f04572d2.json",
             "instance_id": "latent-coding-1daycloud-f04572d2",
+            "manifest_entry": {
+              "track": "coding",
+              "license": "cc-by-nc-sa-4.0",
+              "setting": "latent",
+              "multimodal": true,
+              "images": [
+                "images/coding/1daycloud/academy.jpg",
+                "images/coding/1daycloud/clickapp.jpg",
+                "images/coding/1daycloud/contact.jpg",
+                "images/coding/1daycloud/digital_cards.jpg",
+                "images/coding/1daycloud/home.jpg",
+                "images/coding/1daycloud/services.jpg"
+              ]
+            },
             "top_level_keys": [
               "answer",
               "candidate_roots",
@@ -8652,6 +8791,13 @@
           "shifting": {
             "file": "instances/latent-companies-and-products-0ee2aba6--v3-shifting.json",
             "instance_id": "latent-companies-and-products-0ee2aba6--v3-shifting",
+            "manifest_entry": {
+              "track": "research_text",
+              "license": "cc-by-4.0",
+              "setting": "shifting",
+              "multimodal": false,
+              "images": []
+            },
             "top_level_keys": [
               "answer",
               "candidate_roots",
