@@ -45,10 +45,14 @@ def main() -> None:
         sys.exit(1 if errors else 0)
 
     manifest_index = {}
+    manifest_checksum = None
+    manifest_path = None
     if args.source == "userintentbench":
         if not args.manifest:
             raise SystemExit("--manifest is required for UserIntentBench; per-task licence must not be guessed")
-        manifest_value = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+        manifest_path = Path(args.manifest)
+        manifest_checksum = sha256_file(manifest_path)
+        manifest_value = json.loads(manifest_path.read_text(encoding="utf-8"))
         if isinstance(manifest_value, list):
             manifest_rows = manifest_value
         elif isinstance(manifest_value, dict):
@@ -95,6 +99,8 @@ def main() -> None:
                 if manifest_entry is None:
                     raise SystemExit(f"no manifest entry for UserIntentBench task {task_id!r}")
                 kwargs["manifest_entry"] = manifest_entry
+                kwargs["manifest_file_path"] = manifest_path.name
+                kwargs["manifest_file_sha256"] = manifest_checksum
             record = adapter(source_record, **kwargs)
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")
             count += 1
