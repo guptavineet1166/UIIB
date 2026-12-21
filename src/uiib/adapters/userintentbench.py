@@ -77,9 +77,14 @@ def adapt_record(
     ]
     graph_keys = ("intent_graph", "oracle_intent_graph", "projection", "shift_schedule", "candidate_roots", "simulator_config", "difficulty", "evidence", "provenance")
     if any(key in source_record for key in graph_keys):
-        report.append({"source_path": "/".join(graph_keys), "target_path": "source file only", "action": "preserved_only", "note": "Graph semantics, visibility, latent intent, shift deltas and generation metadata remain source-native pending a versioned graph schema."})
-    if source_record.get("images") or manifest_entry.get("images"):
-        report.append({"source_path": "images/*", "target_path": "source asset files only", "action": "preserved_only", "note": "Image assets are referenced, not copied or redistributed by this adapter."})
+        if include_source_record:
+            report.append({"source_path": "/".join(graph_keys), "target_path": "transformation.source_record", "action": "preserved_only", "note": "The complete canonical source object is included unchanged; graph-aware normalization remains pending canonical task inspection."})
+        else:
+            report.append({"source_path": "/".join(graph_keys), "target_path": "none", "action": "omitted", "note": "Graph semantics, visibility, latent intent, shift deltas and generation metadata are not present in this normalized output; canonical task inspection is required before graph-aware mapping."})
+    image_refs = source_record.get("images") or manifest_entry.get("images")
+    if image_refs:
+        metadata["image_references"] = image_refs
+        report.append({"source_path": "images/*", "target_path": "provenance.source_metadata.image_references", "action": "mapped", "note": "Asset references are retained; image bytes are not copied or redistributed."})
     record = make_record(
         source_name="UserIntentBench", source_record=source_record,
         source_record_id=str(task_id) if task_id is not None else None,
