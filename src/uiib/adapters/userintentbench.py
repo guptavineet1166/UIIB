@@ -1,0 +1,64 @@
+"""Conservative adapter for UserIntentBench canonical JSON task instances."""
+from __future__ import annotations
+
+from typing import Any
+from .base import make_record, finalize
+
+
+def adapt_record(
+    source_record: dict[str, Any], *, source_revision: str,
+    manifest_entry: dict[str, Any] | None = None,
+    source_uri: str = "https://huggingface.co/datasets/JingmingChen/UserIntentBench",
+    licence_identifier: str | None = None,
+    licence_evidence_uri: str | None = "https://huggingface.co/datasets/JingmingChen/UserIntentBench",
+    licence_status: str = "unknown", include_source_record: bool = False,
+) -> dict[str, Any]:
+    """Map only the visible initial prompt; keep intent graphs and shift schedules source-native.
+
+    The manifest is authoritative for per-task track/licence metadata. This adapter intentionally
+    does not flatten graph nodes, predicates, projections, image assets, or scheduled shifts into
+    the generic interpretation array.
+    """
+    manifest_entry = manifest_entry or {}
+    prompt = None
+    for key in ("initial_prompt", "prompt", "user_prompt", "initial_user_prompt"):
+        if isinstance(source_record.get(key), str):
+            prompt = source_record[key]
+            break
+    if prompt is None:
+        prompt = ""
+    task_id = (
+        source_record.get("instance_id") or source_record.get("id")
+        or manifest_entry.get("instance_id") or manifest_entry.get("id")
+    )
+    per_task_license = (
+        manifest_entry.get("license") or manifest_entry.get("licence")
+        or source_record.get("license") or source_record.get("licence")
+    )
+    if per_task_license and licence_identifier is None:
+        licence_identifier = str(per_task_license)
+    track = manifest_entry.get("track") or source_record.get("track")
+    metadata = {
+        "track": track,
+        "setting": manifest_entry.get("setting") or source_record.get("setting"),
+        "manifest_entry": manifest_entry,
+        "contains_hidden_answer": any(
+            key in source_record for key in ("hidden_answer", "oracle_intent_graph", "intent_graph")
+        ),
+    }
+    report = [
+        {"source_path": "initial_prompt", "target_path": "input.text", "action": "mapped", "note": "Only the initial visible prompt is normalized as input text."},
+        {"source_path": "intent_graph/oracle_intent_graph/projection/shift_schedule/candidate_roots/simulator_config/difficulty/evidence/provenance", "target_path": "transformation.source_record", "action": "preserved_only", "note": "Graph semantics, visibility, latent intent, shift deltas and generation metadata remain source-native pending a versioned graph schema."},
+        {"source_path": "images/*", "target_path": "provenance.source_metadata", "action": "preserved_only", "note": "Image assets are referenced, not copied or redistributed by this adapter."},
+        {"source_path": "manifest.license", "target_path": "provenance.licence", "action": "mapped", "note": "Per-task licence must be passed from manifest; never infer from repository-wide licence tags."},
+    ]
+    record = make_record(
+        source_name="UserIntentBench", source_record=source_record,
+        source_record_id=str(task_id) if task_id is not None else None,
+        source_uri=source_uri, source_revision=source_revision,
+        licence_identifier=licence_identifier, licence_evidence_uri=licence_evidence_uri,
+        licence_status=licence_status, input_text=prompt,
+        context={"track": track}, interpretations=[], source_metadata=metadata,
+        mapping_report=report, include_source_record=include_source_record,
+    )
+    return finalize(record, record["transformation"]["mapping_report"])
