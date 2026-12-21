@@ -57,7 +57,7 @@
     },
     "interpretations": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -228,6 +228,44 @@
           "items": {
             "type": "string"
           }
+        },
+        "mapping_report": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_path",
+              "target_path",
+              "action",
+              "note"
+            ],
+            "properties": {
+              "source_path": {
+                "type": "string"
+              },
+              "target_path": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "mapped",
+                  "preserved_only",
+                  "omitted",
+                  "flattened",
+                  "approximated"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "source_record": {
+          "type": "object",
+          "description": "Optional parsed source record. Omitted by default; include only when source terms and privacy review permit."
         }
       }
     }
